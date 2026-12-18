@@ -23,7 +23,6 @@ export async function onRequestPost({ request, env }) {
   const name = String(data.name || "").trim();
   const email = String(data.email || "").trim();
   const service = String(data.service || "").trim();
-  const budget = String(data.budget || "Not decided").trim();
   const details = String(data.details || "").trim();
 
   if (!name || name.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 160 ||
@@ -33,7 +32,7 @@ export async function onRequestPost({ request, env }) {
 
   const rows = [
     ["Name", name], ["Email", email], ["Requested service", service],
-    ["Estimated budget", budget], ["Project details", details]
+    ["Project details", details]
   ];
   const html = `<div style="font-family:Arial,sans-serif;color:#172033;line-height:1.6;max-width:680px">
     <h2 style="color:#5141a8">New website enquiry — Koshiva Solutions</h2>
