@@ -97,7 +97,6 @@ export default function App() {
           <label>Your name *<input name="name" required maxLength="100" autoComplete="name" placeholder="Your full name"/></label>
           <label>Work email *<input name="email" type="email" required maxLength="160" autoComplete="email" placeholder="you@company.com"/></label>
           <label>What do you need? *<select name="service" defaultValue="" required><option value="" disabled>Select a service</option>{services.map(s=><option key={s[1]}>{s[1]}</option>)}<option>Not sure yet — need guidance</option></select></label>
-          <label>Estimated budget<select name="budget" defaultValue="Not decided"><option>Not decided</option><option>Under $1,000</option><option>$1,000–$5,000</option><option>$5,000–$15,000</option><option>$15,000+</option></select></label>
           <label className="full">Project details *<textarea name="details" rows="4" required minLength="10" maxLength="4000" placeholder="What would you like to build, improve or achieve?"/></label>
           <div className="form-trap" aria-hidden="true"><label>Leave this field empty<input name="website" tabIndex="-1" autoComplete="off"/></label></div>
           <button className="btn primary submit-btn" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending enquiry…' : 'Send project enquiry ↗'}</button>
