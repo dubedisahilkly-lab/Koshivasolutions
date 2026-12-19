@@ -52,9 +52,9 @@ export default function App() {
     }
   }
 
-  const pagePath = window.location.pathname.replace(/\\/$/, '') || '/';
-  if (pagePath === '/portfolio') return <PortfolioPage />;
-  if (pagePath === '/blog') return <BlogPage />;
+  const pagePath = window.location.pathname;
+  if (pagePath === '/portfolio' || pagePath === '/portfolio/') return <PortfolioPage />;
+  if (pagePath === '/blog' || pagePath === '/blog/') return <BlogPage />;
 
   return <>
     <header className="header">
