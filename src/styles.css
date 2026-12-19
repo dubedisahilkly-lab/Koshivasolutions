@@ -207,3 +207,32 @@ section[id]{scroll-margin-top:24px}
 @media(max-width:1000px){.service-hero-grid{grid-template-columns:1fr;gap:30px}.service-visual{max-width:680px}.difference-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.visual-window{min-height:300px;grid-template-columns:32px 1fr}.visual-main{padding:13px 10px}.visual-heading b{font-size:14px}.visual-step{padding:7px 5px}.visual-step span{font-size:7px}.visual-stats>div{padding:8px 6px}.visual-stats b{font-size:8px}.service-difference{padding:65px 0}.difference-grid,.service-purpose{grid-template-columns:1fr}.service-purpose{gap:10px;padding-top:60px;padding-bottom:60px}}
 @media(prefers-reduced-motion:reduce){.visual-bars i{animation:none!important}}
+
+/* Photography and social links */
+.service-visual{min-height:420px}
+.service-photo{height:410px;position:relative;overflow:hidden;border-radius:16px;border:1px solid #8a9ac044;background:#121d31;box-shadow:0 25px 80px #02061177}
+.service-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07101a08 25%,#07101acc 100%)}
+.service-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;filter:saturate(.82) contrast(1.04);transform:scale(1.01)}
+.service-photo span{position:absolute;z-index:1;left:17px;bottom:16px;padding:8px 11px;border:1px solid #b7c6e655;border-radius:30px;background:#0b1322c9;color:#d8def0;font:9px "Space Grotesk";letter-spacing:.12em}
+.visual-frame{position:absolute;z-index:2;left:16px;right:16px;bottom:17px;padding:9px;background:#0a1221ed;backdrop-filter:blur(12px);box-shadow:0 20px 55px #020611aa}
+.visual-topbar{padding:4px 6px 9px}
+.visual-window{min-height:210px}
+.visual-main{padding:12px}
+.visual-heading b{font-size:14px}
+.visual-stats{margin:10px 0}
+.visual-stats>div{padding:7px}
+.visual-flow{gap:4px}
+.visual-step{min-height:49px;padding:6px}
+.visual-step span{font-size:7px}
+.visual-chart{margin-top:8px;padding:8px}
+.visual-bars{height:27px}
+.visual-chips{margin-top:7px}
+.visual-chips span{font-size:7px;padding:4px 6px}
+.visual-caption{position:absolute;bottom:-21px;left:2px;margin:0}
+.footer-social-title{display:block;margin-top:18px}
+.footer-social{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px}
+.footer-social a{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;color:#c7d1e5;font-size:11px;text-decoration:none;transition:border-color .2s,background .2s}
+.footer-social a:hover{border-color:#a997ff;background:#a997ff12}
+.footer-social a span{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#8e79ef;color:#fff;font-weight:700;font-size:13px}
+@media(max-width:1000px){.service-visual{min-height:420px;max-width:680px;width:100%}}
+@media(max-width:650px){.service-visual{min-height:370px}.service-photo{height:360px}.visual-frame{left:9px;right:9px;bottom:13px}.visual-window{min-height:190px}.visual-sidebar{gap:13px;padding:10px 5px}.visual-main{padding:9px}.visual-heading b{font-size:12px}.visual-stats b{font-size:7px}.visual-chart{display:none}.visual-caption{bottom:-20px}}
