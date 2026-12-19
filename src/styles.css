@@ -42,3 +42,34 @@
 .email{word-break:break-word}
 @media(max-width:850px){.contact-copy{position:static}.floating-card{right:12px;bottom:90px}}
 @media(max-width:650px){.hero .art{height:330px;margin-inline:-15px}.hero .orb{width:230px;height:230px}.hero .orbit{width:340px}.hero .floating-card{bottom:34px;right:8px;font-size:8px}.proofline{gap:12px}.proofline span{font-size:9px}.card p{min-height:0}.contactbox form{grid-template-columns:1fr}.form-heading,.submit-btn,.form-success,.form-error,.privacy-note{grid-column:auto}.contact-promise{margin-top:20px}}
+
+
+/* Brand polish and lightweight CSS-only motion */
+:focus-visible{outline:2px solid #78dff5;outline-offset:4px}
+html{scroll-padding-top:24px}
+section[id]{scroll-margin-top:24px}
+.brand{transition:opacity .2s ease}
+.brand:hover{opacity:.88}
+.nav a:not(.navcta){position:relative}
+.nav a:not(.navcta)::after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:linear-gradient(90deg,#a88cff,#64dff5);transition:right .22s ease}
+.nav a:not(.navcta):hover::after{right:0}
+.hero .orb{animation:koshiva-orb-float 8s ease-in-out infinite}
+.hero .orbit.one{animation:koshiva-orbit-a 38s linear infinite}
+.hero .orbit.two{animation:koshiva-orbit-b 46s linear infinite}
+.hero .tag{animation:koshiva-tag-float 7s ease-in-out infinite}
+.hero .t2{animation-delay:-2.3s}
+.hero .t3{animation-delay:-4.6s}
+.visual .rings:before{animation:koshiva-ring-a 42s linear infinite}
+.visual .rings:after{animation:koshiva-ring-b 50s linear infinite}
+.pulse{animation:koshiva-pulse 2.8s ease-in-out infinite}
+@keyframes koshiva-orb-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-9px,0)}}
+@keyframes koshiva-orbit-a{from{transform:rotate(-28deg)}to{transform:rotate(332deg)}}
+@keyframes koshiva-orbit-b{from{transform:rotate(38deg)}to{transform:rotate(398deg)}}
+@keyframes koshiva-tag-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes koshiva-ring-a{from{transform:rotateX(65deg) rotateZ(25deg)}to{transform:rotateX(65deg) rotateZ(385deg)}}
+@keyframes koshiva-ring-b{from{transform:rotateX(65deg) rotateZ(-45deg)}to{transform:rotateX(65deg) rotateZ(315deg)}}
+@keyframes koshiva-pulse{0%,100%{opacity:1;box-shadow:0 0 12px #53e6c0}50%{opacity:.55;box-shadow:0 0 4px #53e6c0}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
