@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:koshivasolutions.com:website",
+      "displayName": "Koshiva Solutions official website",
+      "type": "text/html",
+      "url": "https://koshivasolutions.com/",
+      "representativeQueries": [
+        "What services does Koshiva Solutions provide?",
+        "How can I contact Koshiva Solutions?",
+        "Who provides web development and AI automation services in Kalyani, West Bengal?"
+      ]
+    }
+  ]
+}
