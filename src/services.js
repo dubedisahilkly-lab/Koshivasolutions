@@ -196,8 +196,8 @@ export const serviceLinks = Object.fromEntries(servicesData.map(service => [serv
 export const serviceVisuals = {
   "ai-automation": {
     "eyebrow": "INTELLIGENT WORKFLOWS",
-    "image": "https://ajrfrtiexzvxvomfrjnp.supabase.co/storage/v1/object/public/blog-images/2026/06/1782482442616-ce7ae372-10f5-4094-8b7a-a7be8aa57a91.png",
-    "imageAlt": "Professional working with an AI-assisted automation workflow on a laptop",
+    "image": "https://images.unsplash.com/photo-1618477388954-7852f32655ec?auto=format&fit=crop&w=1600&q=82",
+    "imageAlt": "Professional using a laptop in a focused technology workspace",
     "heading": "From repetitive tasks to connected workflows",
     "stats": [
       [
@@ -233,8 +233,8 @@ export const serviceVisuals = {
   },
   "web-development": {
     "eyebrow": "DIGITAL EXPERIENCE",
-    "image": "https://devolyte.com/_next/image?q=75&url=%2Fservices%2Ffull-stack-web-development-services%2Ffull-stack-web-development-services-2.png&w=1080",
-    "imageAlt": "Software developer building a responsive website at a multi-monitor workstation",
+    "image": "https://images.unsplash.com/photo-1780253256194-34e5867ccb8c?auto=format&fit=crop&w=1600&q=82",
+    "imageAlt": "Web developer working on a laptop with a code editor open",
     "heading": "A website journey built around your customer",
     "stats": [
       [
@@ -270,8 +270,8 @@ export const serviceVisuals = {
   },
   "seo-digital-marketing": {
     "eyebrow": "SEARCH & DISCOVERY",
-    "image": "https://prateeksha.com/_next/image?q=75&url=%2Fimages%2Fhero%2Fsearch-engine-optimization.jpg&w=3840",
-    "imageAlt": "Digital marketing specialist reviewing search engine optimisation analytics",
+    "image": "https://images.unsplash.com/photo-1784729553968-07da5d7b7c99?auto=format&fit=crop&w=1600&q=82",
+    "imageAlt": "Digital marketing and analytics dashboard displayed on a laptop",
     "heading": "Help the right audience find the right page",
     "stats": [
       [
@@ -307,8 +307,8 @@ export const serviceVisuals = {
   },
   "lead-generation": {
     "eyebrow": "CUSTOMER ACQUISITION",
-    "image": "https://grupoapotecnologia.com/marketing-digital/agencia-generacion-leads/img/agencia-generacion-leads-expertos.webp",
-    "imageAlt": "Business team reviewing a lead generation and qualification funnel",
+    "image": "https://images.unsplash.com/photo-1758518729908-d4220a678d81?auto=format&fit=crop&w=1600&q=82",
+    "imageAlt": "Business colleagues discussing reports and reviewing a project",
     "heading": "A clearer journey from prospect to conversation",
     "stats": [
       [
@@ -344,8 +344,8 @@ export const serviceVisuals = {
   },
   "ai-video-marketing": {
     "eyebrow": "CREATIVE PRODUCTION",
-    "image": "https://cdn.prod.website-files.com/67e8561f812b5b13da67d72d/69dcc3a089b4c8d7135e608f_inline-1-1776075574296.jpeg",
-    "imageAlt": "Creative video production team working with a camera and editing screens",
+    "image": "https://images.unsplash.com/photo-1758873268379-39301764793f?auto=format&fit=crop&w=1600&q=82",
+    "imageAlt": "Creative team collaborating on a digital media project",
     "heading": "Turn a business message into a visual story",
     "stats": [
       [
@@ -381,8 +381,8 @@ export const serviceVisuals = {
   },
   "custom-saas-software": {
     "eyebrow": "CUSTOM PRODUCT ENGINEERING",
-    "image": "https://dbtech.ai/assets/engineers-coding-BWvKqaAB.jpg",
-    "imageAlt": "Software engineering team collaborating on a custom digital product",
+    "image": "https://images.unsplash.com/photo-1778146476147-5f8d4bd03c79?auto=format&fit=crop&w=1600&q=82",
+    "imageAlt": "Software product workspace with laptop and smartphone",
     "heading": "One connected product shaped around your process",
     "stats": [
       [
@@ -418,8 +418,8 @@ export const serviceVisuals = {
   },
   "mobile-app-development": {
     "eyebrow": "MOBILE PRODUCT EXPERIENCE",
-    "image": "https://www.techonika.com/storage/blogs/EdsLCtbA6Cl4Zl6KXaziuTVQtk8TNQfbYVqa6IDz.png",
-    "imageAlt": "Mobile app developer testing an application on a smartphone",
+    "image": "https://images.unsplash.com/photo-1778146476147-5f8d4bd03c79?auto=format&fit=crop&w=1600&q=82",
+    "imageAlt": "Mobile app development workspace with laptop and phone",
     "heading": "Useful experiences designed for the device in hand",
     "stats": [
       [
@@ -455,8 +455,8 @@ export const serviceVisuals = {
   },
   "data-engineering-etl": {
     "eyebrow": "DATA PIPELINES",
-    "image": "https://www.maceaiacademy.com/blog/blog-data-engineering.webp",
-    "imageAlt": "Data engineer reviewing data pipeline diagrams and processing flows",
+    "image": "https://images.unsplash.com/photo-1686061593213-98dad7c599b9?auto=format&fit=crop&w=1600&q=82",
+    "imageAlt": "Professional reviewing a data analytics dashboard on a computer",
     "heading": "Move fragmented data into dependable data flows",
     "stats": [
       [
@@ -492,8 +492,8 @@ export const serviceVisuals = {
   },
   "data-analytics-visualisation": {
     "eyebrow": "BUSINESS INTELLIGENCE",
-    "image": "https://www.netquest.com/hs-fs/hubfs/AI-Generated%20Media/Images/A%20business%20analyst%20working%20with%20a%20digital%20dashboard%20displaying%20market%20insights%20sales%20data%20and%20customer%20behavior%20charts%20in%20an%20office%20setting%20With%20less%20zoom.jpeg?height=1404&name=A+business+analyst+working+with+a+digital+dashboard+displaying+market+insights+sales+data+and+customer+behavior+charts+in+an+office+setting+With+less+zoom.jpeg&width=1284",
-    "imageAlt": "Business analyst reviewing data visualisation and performance dashboards",
+    "image": "https://images.unsplash.com/photo-1784729553989-80b9c13f3f61?auto=format&fit=crop&w=1600&q=82",
+    "imageAlt": "Business data visualisation and analytics on a computer screen",
     "heading": "Turn business information into a clearer picture",
     "stats": [
       [
@@ -529,8 +529,8 @@ export const serviceVisuals = {
   },
   "hrms-business-systems": {
     "eyebrow": "PEOPLE & OPERATIONS",
-    "image": "https://cosmosdrc.com/img/hero_cosmos.png",
-    "imageAlt": "Human resources team reviewing employee records and business operations",
+    "image": "https://images.unsplash.com/photo-1758876017801-f5a892ee460a?auto=format&fit=crop&w=1600&q=82",
+    "imageAlt": "Professional working in a modern office environment",
     "heading": "Bring everyday team processes into one clear system",
     "stats": [
       [
