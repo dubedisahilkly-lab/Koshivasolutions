@@ -29,7 +29,7 @@ export default function App() {
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
   useEffect(() => {
-    const path = window.location.pathname.replace(/\\/+$/, '') || '/';
+    const path = window.location.pathname.replace(/\/+$/, '') || '/';
     const service = servicesData.find(item => path === '/services/' + item.slug);
     const titles = {
       '/portfolio': ['Portfolio | Koshiva Solutions', 'Explore Koshiva-built products and digital solutions.'],
@@ -83,7 +83,7 @@ export default function App() {
     }
   }
 
-  const pagePath = window.location.pathname.replace(/\\/+$/, '') || '/';
+  const pagePath = window.location.pathname.replace(/\/+$/, '') || '/';
   if (pagePath === '/portfolio') return <PortfolioPage />;
   if (pagePath === '/blog') return <BlogPage />;
   if (pagePath === '/services') return <ServiceHubPage />;
@@ -117,7 +117,7 @@ export default function App() {
 
       <section className="section wrap" id="services">
         <div className="heading"><div><div className="eyebrow">WHAT WE DO</div><h2>Everything you need to <em>move forward.</em></h2></div><p>From your first website to connected business systems, we bring the right capabilities together around your goals.</p></div>
-        <div className="cards">{services.map(([icon,title,desc],i)=><article className="card" key={title}><div className="cardtop"><span>{icon}</span><small>{String(i+1).padStart(2,'0')}</small></div><h3>{title}</h3><p>{desc}</p><a href="#contact" onClick={() => {}}>Discuss this service ↗</a></article>)}</div>
+        <div className="cards">{services.map(([icon,title,desc],i)=><article className="card" key={title}><div className="cardtop"><span>{icon}</span><small>{String(i+1).padStart(2,'0')}</small></div><h3>{title}</h3><p>{desc}</p><a href={serviceLinks[title] || "#contact"}>Explore service ↗</a></article>)}</div>
       </section>
 
       <section className="feature" id="about"><div className="wrap featurein">
