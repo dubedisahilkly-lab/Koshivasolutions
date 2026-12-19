@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { servicesData, serviceLinks } from './services.js';
+import { servicesData, serviceLinks, serviceVisuals } from './services.js';
 
 const services = [
   ['✳', 'AI Automation', 'Automate repetitive tasks, connect your tools and give your team time back.'],
@@ -184,6 +184,27 @@ function ServiceHubPage(){
   </main><PageFooter/></>;
 }
 
+
+function ServiceVisual({service}) {
+  const visual = serviceVisuals[service.slug];
+  return <aside className={"service-visual scene-"+service.slug} aria-label={"Illustrative "+service.title+" concept preview"}>
+    <div className="visual-frame">
+      <div className="visual-topbar"><span><i/> KOSHIVA / {visual.eyebrow}</span><small>CONCEPT PREVIEW</small></div>
+      <div className="visual-window">
+        <div className="visual-sidebar"><b>KS</b><span className="active"/><span/><span/><span/></div>
+        <div className="visual-main">
+          <div className="visual-heading"><small>YOUR BUSINESS, MOVING FORWARD</small><b>{visual.heading}</b></div>
+          <div className="visual-stats">{visual.stats.map(([label,value])=><div key={label}><small>{label}</small><b>{value}</b></div>)}</div>
+          <div className="visual-flow">{visual.steps.map((step,index)=><div key={step} className="visual-step"><i>{String(index+1).padStart(2,'0')}</i><span>{step}</span>{index<visual.steps.length-1&&<em>→</em>}</div>)}</div>
+          <div className="visual-chart"><div><b>WORKFLOW OVERVIEW</b><small>Illustrative interface</small></div><div className="visual-bars">{visual.bars.map((height,index)=><i key={index} style={{'--bar-height':height+'%'}}/>)}</div></div>
+          <div className="visual-chips">{visual.chips.map(chip=><span key={chip}>{chip}</span>)}</div>
+        </div>
+      </div>
+    </div>
+    <p className="visual-caption">A visual concept to show how this service can support your business—not a live client dashboard.</p>
+  </aside>;
+}
+
 function ServicePage({service}){
   const related = service.related.map(slug => servicesData.find(item => item.slug === slug)).filter(Boolean);
   const schema = [
@@ -191,9 +212,11 @@ function ServicePage({service}){
     {"@context":"https://schema.org","@type":"FAQPage","mainEntity":service.faqs.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))}
   ];
   return <><PageHeader/><main className="service-page">
-    <section className="service-hero wrap"><div className="eyebrow"><a href="/services">SERVICES</a> / {service.category.toUpperCase()}</div><h1>{service.h1}</h1><p className="service-lead">{service.intro}</p><div className="actions"><a className="btn primary" href="/#contact">Discuss your project ↗</a><a className="btn quiet" href="/portfolio">Explore our work →</a></div><div className="service-proof"><span>Business-first planning</span><span>Built around your workflow</span><span>Based in India · Working worldwide</span></div></section>
+    <section className="service-hero wrap"><div className="service-hero-grid"><div className="service-hero-copy"><div className="eyebrow"><a href="/services">SERVICES</a> / {service.category.toUpperCase()}</div><h1>{service.h1}</h1><p className="service-lead">{service.intro}</p><div className="actions"><a className="btn primary" href="/#contact">Discuss your project ↗</a><a className="btn quiet" href="/portfolio">Explore our work →</a></div><div className="service-proof"><span>Business-first planning</span><span>Built around your workflow</span><span>Based in India · Working worldwide</span></div></div><ServiceVisual service={service}/></div></section>
     <section className="service-overview wrap"><div><div className="eyebrow">THE RIGHT APPROACH</div><h2>Technology should solve <em>real problems.</em></h2></div><div><p>{service.overview}</p><p>{service.audience}</p></div></section>
     <section className="service-capabilities"><div className="wrap"><div className="eyebrow">WHAT THIS SERVICE CAN INCLUDE</div><h2>Practical capabilities. <em>Clear priorities.</em></h2><div className="service-cap-grid">{service.capabilities.map((item,i)=><article key={item}><small>{String(i+1).padStart(2,'0')}</small><h3>{item}</h3></article>)}</div></div></section>
+    <section className="service-difference"><div className="wrap"><div className="eyebrow">THE KOSHIVA DIFFERENCE</div><h2>Not a quick hand-off. <em>A partner for what comes next.</em></h2><p className="difference-intro">We bring a future-first mindset to practical business challenges. The right technology should fit your people, your process and the direction you want to grow—not force you into someone else's template.</p><div className="difference-grid"><article><small>01 / UNDERSTAND FIRST</small><h3>We start with your business.</h3><p>We listen, ask useful questions and understand the real problem before recommending a solution.</p></article><article><small>02 / BUILT WITH PURPOSE</small><h3>Modern technology, practical thinking.</h3><p>We choose tools and approaches for usefulness, maintainability and the needs of the project—not for buzzwords.</p></article><article><small>03 / WORK TOGETHER</small><h3>Clear communication throughout.</h3><p>You stay part of the process, with shared priorities, visible progress and decisions explained in plain language.</p></article><article><small>04 / BEYOND LAUNCH</small><h3>Relationships over transactions.</h3><p>We aim to build long-term working relationships and help your digital capabilities evolve as your business grows.</p></article></div></div></section>
+    <section className="service-purpose wrap"><div><div className="eyebrow">WHY WE BUILD</div><h2>Helping Indian businesses <em>take their next leap.</em></h2></div><div><p>Our ambition is to help Indian businesses access thoughtful, modern technology and compete with confidence in a digital-first world. From a local business taking its first online step to a growing company building its next platform, progress should be practical and accessible.</p><p>We also believe a business should contribute beyond its work. Alongside our technology journey, Koshiva supports community-focused efforts such as food and blanket donations and helping people in need. We want growth to create a positive impact around us, too.</p></div></section>
     <section className="service-outcomes wrap"><div><div className="eyebrow">THE BUSINESS VALUE</div><h2>Designed to make work <em>more effective.</em></h2><p>Every project is scoped around the needs of your organisation. Depending on the agreed requirements, the work can help you:</p></div><ul>{service.outcomes.map(item=><li key={item}>↗ <span>{item}</span></li>)}</ul></section>
     <section className="service-process"><div className="wrap"><div className="eyebrow">HOW WE WORK</div><h2>A clear path from <em>idea to implementation.</em></h2><div className="service-process-grid">{service.process.map((item,i)=><article key={item}><small>STEP {String(i+1).padStart(2,'0')}</small><p>{item}</p></article>)}</div></div></section>
     <section className="service-faq wrap"><div className="eyebrow">COMMON QUESTIONS</div><h2>What you may want <em>to know.</em></h2><div className="service-faq-grid">{service.faqs.map(([q,a])=><article key={q}><h3>{q}</h3><p>{a}</p></article>)}</div></section>
