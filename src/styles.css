@@ -100,3 +100,8 @@ section[id]{scroll-margin-top:24px}
 @media(max-width:850px){.footer-grid{grid-template-columns:1fr 1fr}.project-info{padding:30px}.featured-project{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.work-preview,.insights-preview{padding:75px 0}.featured-project{grid-template-columns:1fr}.project-art{min-height:260px}.project-info{padding:25px}.insight-cards,.portfolio-grid{grid-template-columns:1fr}.insight-cards>a{min-height:190px}.footer-grid{grid-template-columns:1fr 1fr;gap:28px 18px}.inner-page{padding-top:65px;padding-bottom:70px}.page-lead{font-size:14px;margin-bottom:38px}.portfolio-cta{align-items:flex-start;flex-direction:column;padding:25px;margin-top:45px}.article-card{grid-template-columns:1fr;gap:8px;padding:23px}.article-index{font-size:22px}.article-points{grid-template-columns:1fr;gap:17px}.page-nav{display:flex;position:static;background:none;padding:0;flex-direction:row;gap:12px;font-size:10px}.page-nav .navcta{padding:8px}.page-nav a:nth-child(1){display:none}}
 @media(prefers-reduced-motion:reduce){.pilot-window,.portfolio-symbol,.project-orbit{animation:none!important}}
+
+/* Five-stage workflow layout */
+.steps{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:850px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
