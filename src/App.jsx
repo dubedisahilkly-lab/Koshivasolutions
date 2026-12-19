@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { servicesData, serviceLinks } from './services.js';
 
 const services = [
   ['✳', 'AI Automation', 'Automate repetitive tasks, connect your tools and give your team time back.'],
@@ -28,15 +29,34 @@ export default function App() {
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
   useEffect(() => {
-    const path = window.location.pathname;
+    const path = window.location.pathname.replace(/\\/+$/, '') || '/';
+    const service = servicesData.find(item => path === '/services/' + item.slug);
     const titles = {
       '/portfolio': ['Portfolio | Koshiva Solutions', 'Explore Koshiva-built products and digital solutions.'],
-      '/blog': ['Insights & Blog | Koshiva Solutions', 'Practical insights on business automation, websites and custom software.']
+      '/blog': ['Insights & Blog | Koshiva Solutions', 'Practical insights on business automation, websites and custom software.'],
+      '/services': ['Business Technology Services | Koshiva Solutions', 'Explore web development, AI automation, software, data and digital growth services from Koshiva Solutions.']
     };
-    const [title, description] = titles[path] || ['Koshiva Solutions | Technology That Moves Your Business Forward', 'AI automation, web development and custom software for businesses ready to move forward.'];
+    const [title, description] = service
+      ? [service.metaTitle, service.metaDescription]
+      : (titles[path] || ['Koshiva Solutions | Technology That Moves Your Business Forward', 'AI automation, web development and custom software for businesses ready to move forward.']);
     document.title = title;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute('content', description);
+    const setMeta = (selector, attribute, value) => {
+      let element = document.querySelector(selector);
+      if (!element) {
+        element = document.createElement('meta');
+        if (selector.includes('name=')) element.setAttribute('name', selector.match(/name="([^"]+)"/)[1]);
+        else element.setAttribute('property', selector.match(/property="([^"]+)"/)[1]);
+        document.head.appendChild(element);
+      }
+      element.setAttribute(attribute, value);
+    };
+    setMeta('meta[name="description"]', 'content', description);
+    setMeta('meta[property="og:title"]', 'content', title);
+    setMeta('meta[property="og:description"]', 'content', description);
+    setMeta('meta[property="og:url"]', 'content', 'https://koshivasolutions.com' + path + '/');
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
+    canonical.href = 'https://koshivasolutions.com' + (path === '/' ? '/' : path + '/');
   }, []);
 
   async function submitEnquiry(event) {
@@ -63,9 +83,12 @@ export default function App() {
     }
   }
 
-  const pagePath = window.location.pathname;
-  if (pagePath === '/portfolio' || pagePath === '/portfolio/') return <PortfolioPage />;
-  if (pagePath === '/blog' || pagePath === '/blog/') return <BlogPage />;
+  const pagePath = window.location.pathname.replace(/\\/+$/, '') || '/';
+  if (pagePath === '/portfolio') return <PortfolioPage />;
+  if (pagePath === '/blog') return <BlogPage />;
+  if (pagePath === '/services') return <ServiceHubPage />;
+  const activeService = servicesData.find(item => pagePath === '/services/' + item.slug);
+  if (activeService) return <ServicePage service={activeService} />;
 
   return <>
     <header className="header">
@@ -127,7 +150,7 @@ export default function App() {
       </div></section>
     </main>
 
-    <footer><div className="wrap footer-grid"><div className="footer-brand"><a className="brand" href="/"><span className="mark">KS</span><span>KOSHIVA<small>SOLUTIONS</small></span></a><p>Technology that moves<br/>your business forward.</p><span className="footer-note">Thoughtful technology. Practical impact.</span></div><div className="footer-col"><b>Explore</b><a href="/#services">Services</a><a href="/portfolio">Portfolio</a><a href="/blog">Insights & blog</a><a href="/#about">About Koshiva</a></div><div className="footer-col"><b>What we do</b><a href="/#services">Web & mobile development</a><a href="/#services">AI & automation</a><a href="/#services">Custom software & SaaS</a><a href="/#services">Data & digital growth</a></div><div className="footer-col footer-contact"><b>Start a conversation</b><a href="mailto:koshivasolutions@gmail.com">koshivasolutions@gmail.com ↗</a><a href="/#contact">Request a project consultation</a><span>Kalyani, West Bengal, India</span><span>Working with businesses worldwide</span></div></div><div className="wrap footbottom"><span>© {new Date().getFullYear()} Koshiva Solutions. All rights reserved.</span><span>Privacy-minded. Business-focused. Built for what comes next.</span></div></footer>
+    <footer><div className="wrap footer-grid"><div className="footer-brand"><a className="brand" href="/"><span className="mark">KS</span><span>KOSHIVA<small>SOLUTIONS</small></span></a><p>Technology that moves<br/>your business forward.</p><span className="footer-note">Thoughtful technology. Practical impact.</span></div><div className="footer-col"><b>Explore</b><a href="/services">Services</a><a href="/portfolio">Portfolio</a><a href="/blog">Insights & blog</a><a href="/#about">About Koshiva</a></div><div className="footer-col"><b>What we do</b><a href="/services">All services</a><a href="/services/web-development">Web development</a><a href="/services/ai-automation">AI automation</a><a href="/services/seo-digital-marketing">SEO & digital marketing</a><a href="/services/custom-saas-software">Custom software & SaaS</a><a href="/services/mobile-app-development">Mobile apps</a><a href="/services/data-engineering-etl">Data engineering</a><a href="/services/data-analytics-visualisation">Data analytics</a><a href="/services/lead-generation">Lead generation</a><a href="/services/ai-video-marketing">AI video marketing</a><a href="/services/hrms-business-systems">HRMS & business systems</a></div><div className="footer-col footer-contact"><b>Start a conversation</b><a href="mailto:koshivasolutions@gmail.com">koshivasolutions@gmail.com ↗</a><a href="/#contact">Request a project consultation</a><span>Kalyani, West Bengal, India</span><span>Working with businesses worldwide</span></div></div><div className="wrap footbottom"><span>© {new Date().getFullYear()} Koshiva Solutions. All rights reserved.</span><span>Privacy-minded. Business-focused. Built for what comes next.</span></div></footer>
   </>;
 }
 
@@ -140,7 +163,7 @@ const portfolioProjects = [
   {type:'Koshiva product · Business software',title:'Pilot Billing Software',url:null,desc:'A point-of-sale and business operations solution bringing billing, inventory tracking, customer udhaari records and supplier payments into one workflow.',tags:['POS billing','Inventory','Customer dues','Supplier payments'],note:'Koshiva-built product · Product showcase',mark:'P'}
 ];
 
-function PageHeader(){return <header className="header"><a className="brand" href="/"><span className="mark">KS</span><span>KOSHIVA<small>SOLUTIONS</small></span></a><nav className="nav page-nav"><a href="/#services">Services</a><a href="/portfolio">Portfolio</a><a href="/blog">Insights</a><a className="navcta" href="/#contact">Start a project ↗</a></nav></header>;}
+function PageHeader(){return <header className="header"><a className="brand" href="/"><span className="mark">KS</span><span>KOSHIVA<small>SOLUTIONS</small></span></a><nav className="nav page-nav"><a href="/services">Services</a><a href="/portfolio">Portfolio</a><a href="/blog">Insights</a><a className="navcta" href="/#contact">Start a project ↗</a></nav></header>;}
 function PageFooter(){return <footer><div className="wrap footer-grid"><div className="footer-brand"><a className="brand" href="/"><span className="mark">KS</span><span>KOSHIVA<small>SOLUTIONS</small></span></a><p>Technology that moves<br/>your business forward.</p></div><div className="footer-col"><b>Explore</b><a href="/#services">Services</a><a href="/portfolio">Portfolio</a><a href="/blog">Insights & blog</a></div><div className="footer-col"><b>Contact</b><a href="mailto:koshivasolutions@gmail.com">koshivasolutions@gmail.com ↗</a><a href="/#contact">Discuss a project</a><span>Kalyani, West Bengal, India</span></div></div><div className="wrap footbottom"><span>© {new Date().getFullYear()} Koshiva Solutions. All rights reserved.</span><span>Technology that moves your business forward.</span></div></footer>;}
 function PortfolioPage(){return <><PageHeader/><main className="inner-page wrap"><div className="eyebrow">THE KOSHIVA PORTFOLIO</div><h1>Work that turns <em>ideas into impact.</em></h1><p className="page-lead">A growing collection of products, digital experiences and solutions shaped around real business needs. We value clarity, usefulness and thoughtful execution over empty claims.</p><div className="portfolio-grid">{portfolioProjects.map((p,i)=><article className="portfolio-card" key={p.title}><div className="portfolio-art"><span>KOSHIVA / SELECTED WORK</span><div className="portfolio-symbol">{p.mark}</div><small>{p.type.toUpperCase()}</small></div><div className="portfolio-copy"><small>{p.type.toUpperCase()}</small><h2>{p.title}</h2><p>{p.desc}</p><div className="tag-list">{p.tags.map(t=><span key={t}>{t}</span>)}</div><div className="project-note">{p.note}</div>{p.url && <a className="textlink portfolio-visit" href={p.url} target="_blank" rel="noreferrer">Visit live project ↗</a>}</div></article>)}</div><section className="portfolio-cta"><div><div className="eyebrow">HAVE A CHALLENGE TO SOLVE?</div><h2>Your project could be <em>the next story.</em></h2><p>Tell us what you are trying to improve. We’ll help you explore a practical digital solution.</p></div><a className="btn primary" href="/#contact">Discuss your project ↗</a></section></main><PageFooter/></>;}
 const articles=[
@@ -149,3 +172,32 @@ const articles=[
 {id:'software',category:'BUSINESS SOFTWARE',title:'When spreadsheets stop being enough: signs it is time for custom software',intro:'Spreadsheets are useful and flexible. But as a business grows, disconnected sheets can make it harder to keep records consistent, understand current operations and coordinate a team.',points:[['The same information is entered repeatedly','Duplicate entry increases effort and creates mismatched records.'],['You cannot see the current picture','If stock, payments, orders or customer status live in separate files, reporting becomes slow and uncertain.'],['Access and accountability are unclear','Teams need role-based access, clear ownership and a reliable history of important changes.'],['Your process is unique','When off-the-shelf tools force awkward workarounds, a tailored system may fit better.'],['Define the business case first','Compare build and maintenance costs with time saved, error reduction and the value of better visibility. Custom software is not automatically the right answer.']]}
 ];
 function BlogPage(){return <><PageHeader/><main className="inner-page wrap"><div className="eyebrow">THE KOSHIVA JOURNAL</div><h1>Ideas for a <em>smarter business.</em></h1><p className="page-lead">Practical thinking on websites, automation, software and digital growth—written to help you make better technology decisions.</p><div className="article-list">{articles.map((a,i)=><article className="article-card" id={a.id} key={a.id}><div className="article-index">0{i+1}</div><div className="article-body"><small>{a.category} · KOSHIVA INSIGHTS</small><h2>{a.title}</h2><p className="article-intro">{a.intro}</p><div className="article-points">{a.points.map(([heading,body])=><div key={heading}><h3>{heading}</h3><p>{body}</p></div>)}</div></div></article>)}</div><section className="portfolio-cta"><div><div className="eyebrow">PUT AN IDEA INTO ACTION</div><h2>Need a partner to <em>make it happen?</em></h2><p>Let’s talk about your business goals and the right next step.</p></div><a className="btn primary" href="/#contact">Talk to Koshiva ↗</a></section></main><PageFooter/></>;}
+
+
+function ServiceHubPage(){
+  return <><PageHeader/><main className="inner-page wrap service-hub">
+    <div className="eyebrow">KOSHIVA SOLUTIONS · OUR SERVICES</div>
+    <h1>Technology services for <em>your next stage of growth.</em></h1>
+    <p className="page-lead">Explore practical digital services for websites, automation, software, data and customer acquisition. Each engagement starts with your goals and the problem you need to solve.</p>
+    <div className="service-hub-grid">{servicesData.map((service,index)=><a className="service-hub-card" href={'/services/'+service.slug} key={service.slug}><small>{String(index+1).padStart(2,'0')} · {service.category.toUpperCase()}</small><h2>{service.title}</h2><p>{service.intro}</p><span>Explore service ↗</span></a>)}</div>
+    <section className="service-cta"><div><div className="eyebrow">NOT SURE WHERE TO START?</div><h2>Let's find the right <em>next step.</em></h2><p>Tell us what you want to improve. We can help you identify a practical starting point.</p></div><a className="btn primary" href="/#contact">Discuss your project ↗</a></section>
+  </main><PageFooter/></>;
+}
+
+function ServicePage({service}){
+  const related = service.related.map(slug => servicesData.find(item => item.slug === slug)).filter(Boolean);
+  const schema = [
+    {"@context":"https://schema.org","@type":"Service","name":service.title,"serviceType":service.title,"description":service.metaDescription,"provider":{"@type":"Organization","name":"Koshiva Solutions","url":"https://koshivasolutions.com/"},"areaServed":[{"@type":"Country","name":"India"},{"@type":"Place","name":"Worldwide"}],"url":"https://koshivasolutions.com/services/"+service.slug+"/"},
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":service.faqs.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))}
+  ];
+  return <><PageHeader/><main className="service-page">
+    <section className="service-hero wrap"><div className="eyebrow"><a href="/services">SERVICES</a> / {service.category.toUpperCase()}</div><h1>{service.h1}</h1><p className="service-lead">{service.intro}</p><div className="actions"><a className="btn primary" href="/#contact">Discuss your project ↗</a><a className="btn quiet" href="/portfolio">Explore our work →</a></div><div className="service-proof"><span>Business-first planning</span><span>Built around your workflow</span><span>Based in India · Working worldwide</span></div></section>
+    <section className="service-overview wrap"><div><div className="eyebrow">THE RIGHT APPROACH</div><h2>Technology should solve <em>real problems.</em></h2></div><div><p>{service.overview}</p><p>{service.audience}</p></div></section>
+    <section className="service-capabilities"><div className="wrap"><div className="eyebrow">WHAT THIS SERVICE CAN INCLUDE</div><h2>Practical capabilities. <em>Clear priorities.</em></h2><div className="service-cap-grid">{service.capabilities.map((item,i)=><article key={item}><small>{String(i+1).padStart(2,'0')}</small><h3>{item}</h3></article>)}</div></div></section>
+    <section className="service-outcomes wrap"><div><div className="eyebrow">THE BUSINESS VALUE</div><h2>Designed to make work <em>more effective.</em></h2><p>Every project is scoped around the needs of your organisation. Depending on the agreed requirements, the work can help you:</p></div><ul>{service.outcomes.map(item=><li key={item}>↗ <span>{item}</span></li>)}</ul></section>
+    <section className="service-process"><div className="wrap"><div className="eyebrow">HOW WE WORK</div><h2>A clear path from <em>idea to implementation.</em></h2><div className="service-process-grid">{service.process.map((item,i)=><article key={item}><small>STEP {String(i+1).padStart(2,'0')}</small><p>{item}</p></article>)}</div></div></section>
+    <section className="service-faq wrap"><div className="eyebrow">COMMON QUESTIONS</div><h2>What you may want <em>to know.</em></h2><div className="service-faq-grid">{service.faqs.map(([q,a])=><article key={q}><h3>{q}</h3><p>{a}</p></article>)}</div></section>
+    {related.length>0 && <section className="related-services wrap"><div className="eyebrow">RELATED SERVICES</div><h2>Explore what else <em>we can help with.</em></h2><div className="related-grid">{related.map(item=><a href={'/services/'+item.slug} key={item.slug}><b>{item.title}</b><span>Explore ↗</span></a>)}</div></section>}
+    <section className="service-bottom-cta wrap"><div><div className="eyebrow">READY TO MOVE FORWARD?</div><h2>Let's talk about <em>{service.title.toLowerCase()}.</em></h2><p>Share your goals and the challenge you are trying to solve. We will help you work out a sensible next step.</p></div><a className="btn primary" href="/#contact">Start a conversation ↗</a></section>
+  </main><PageFooter/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}} /></>;
+}
