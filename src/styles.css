@@ -105,3 +105,5 @@ section[id]{scroll-margin-top:24px}
 .steps{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:850px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.portfolio-visit{display:inline-block;margin-top:17px;font-size:11px;color:#c5b6ff}.portfolio-visit:hover{color:#fff}
