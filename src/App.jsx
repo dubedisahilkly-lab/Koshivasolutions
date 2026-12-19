@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 const services = [
   ['✳', 'AI Automation', 'Automate repetitive tasks, connect your tools and give your team time back.'],
@@ -27,6 +27,17 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
+  useEffect(() => {
+    const path = window.location.pathname;
+    const titles = {
+      '/portfolio': ['Portfolio | Koshiva Solutions', 'Explore Koshiva-built products and digital solutions.'],
+      '/blog': ['Insights & Blog | Koshiva Solutions', 'Practical insights on business automation, websites and custom software.']
+    };
+    const [title, description] = titles[path] || ['Koshiva Solutions | Technology That Moves Your Business Forward', 'AI automation, web development and custom software for businesses ready to move forward.'];
+    document.title = title;
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', description);
+  }, []);
 
   async function submitEnquiry(event) {
     event.preventDefault();
