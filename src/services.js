@@ -192,3 +192,356 @@ export const servicesData = [
 ];
 
 export const serviceLinks = Object.fromEntries(servicesData.map(service => [service.title, "/services/" + service.slug]));
+
+export const serviceVisuals = {
+  "ai-automation": {
+    "eyebrow": "INTELLIGENT WORKFLOWS",
+    "heading": "From repetitive tasks to connected workflows",
+    "stats": [
+      [
+        "CAPTURE",
+        "New enquiry"
+      ],
+      [
+        "PROCESS",
+        "AI-assisted"
+      ],
+      [
+        "REVIEW",
+        "Human approval"
+      ]
+    ],
+    "steps": [
+      "New request",
+      "AI organises details",
+      "Team reviews",
+      "Action completed"
+    ],
+    "bars": [
+      38,
+      72,
+      54,
+      88
+    ],
+    "chips": [
+      "Connected tools",
+      "Human review",
+      "Smart routing"
+    ]
+  },
+  "web-development": {
+    "eyebrow": "DIGITAL EXPERIENCE",
+    "heading": "A website journey built around your customer",
+    "stats": [
+      [
+        "DISCOVER",
+        "Your brand"
+      ],
+      [
+        "EXPLORE",
+        "Your services"
+      ],
+      [
+        "CONNECT",
+        "Enquiry"
+      ]
+    ],
+    "steps": [
+      "First impression",
+      "Clear service pages",
+      "Helpful proof",
+      "Contact action"
+    ],
+    "bars": [
+      48,
+      82,
+      66,
+      92
+    ],
+    "chips": [
+      "Responsive design",
+      "Fast experiences",
+      "Clear pathways"
+    ]
+  },
+  "seo-digital-marketing": {
+    "eyebrow": "SEARCH & DISCOVERY",
+    "heading": "Help the right audience find the right page",
+    "stats": [
+      [
+        "INTENT",
+        "Search themes"
+      ],
+      [
+        "CONTENT",
+        "Useful pages"
+      ],
+      [
+        "INSIGHT",
+        "Performance"
+      ]
+    ],
+    "steps": [
+      "Understand demand",
+      "Map search intent",
+      "Publish useful content",
+      "Measure & refine"
+    ],
+    "bars": [
+      34,
+      62,
+      78,
+      90
+    ],
+    "chips": [
+      "Technical SEO",
+      "Content strategy",
+      "Search visibility"
+    ]
+  },
+  "lead-generation": {
+    "eyebrow": "CUSTOMER ACQUISITION",
+    "heading": "A clearer journey from prospect to conversation",
+    "stats": [
+      [
+        "REACH",
+        "Target audience"
+      ],
+      [
+        "CAPTURE",
+        "Qualified enquiry"
+      ],
+      [
+        "FOLLOW UP",
+        "Sales team"
+      ]
+    ],
+    "steps": [
+      "Find relevant prospects",
+      "Capture interest",
+      "Qualify the need",
+      "Start a conversation"
+    ],
+    "bars": [
+      44,
+      69,
+      58,
+      86
+    ],
+    "chips": [
+      "Lead capture",
+      "Qualification",
+      "Follow-up systems"
+    ]
+  },
+  "ai-video-marketing": {
+    "eyebrow": "CREATIVE PRODUCTION",
+    "heading": "Turn a business message into a visual story",
+    "stats": [
+      [
+        "IDEA",
+        "Campaign angle"
+      ],
+      [
+        "CREATE",
+        "AI-assisted visuals"
+      ],
+      [
+        "PUBLISH",
+        "Social formats"
+      ]
+    ],
+    "steps": [
+      "Brand & message",
+      "Script & storyboard",
+      "Visual production",
+      "Channel-ready edits"
+    ],
+    "bars": [
+      30,
+      57,
+      78,
+      94
+    ],
+    "chips": [
+      "Short-form video",
+      "Brand storytelling",
+      "Social-first creative"
+    ]
+  },
+  "custom-saas-software": {
+    "eyebrow": "CUSTOM PRODUCT ENGINEERING",
+    "heading": "One connected product shaped around your process",
+    "stats": [
+      [
+        "PLAN",
+        "Product scope"
+      ],
+      [
+        "BUILD",
+        "Core features"
+      ],
+      [
+        "EVOLVE",
+        "Future releases"
+      ]
+    ],
+    "steps": [
+      "User requirements",
+      "Product architecture",
+      "Core application",
+      "Continuous improvement"
+    ],
+    "bars": [
+      42,
+      68,
+      80,
+      91
+    ],
+    "chips": [
+      "Custom workflows",
+      "Role-based access",
+      "Scalable foundations"
+    ]
+  },
+  "mobile-app-development": {
+    "eyebrow": "MOBILE PRODUCT EXPERIENCE",
+    "heading": "Useful experiences designed for the device in hand",
+    "stats": [
+      [
+        "DESIGN",
+        "User journeys"
+      ],
+      [
+        "CONNECT",
+        "APIs & backend"
+      ],
+      [
+        "RELEASE",
+        "App experience"
+      ]
+    ],
+    "steps": [
+      "User opens app",
+      "Simple task flow",
+      "Connected services",
+      "Useful outcome"
+    ],
+    "bars": [
+      52,
+      74,
+      61,
+      89
+    ],
+    "chips": [
+      "Android & iOS planning",
+      "Intuitive journeys",
+      "Backend integration"
+    ]
+  },
+  "data-engineering-etl": {
+    "eyebrow": "DATA PIPELINES",
+    "heading": "Move fragmented data into dependable data flows",
+    "stats": [
+      [
+        "SOURCE",
+        "Multiple systems"
+      ],
+      [
+        "TRANSFORM",
+        "Clean & validate"
+      ],
+      [
+        "DESTINATION",
+        "Trusted dataset"
+      ]
+    ],
+    "steps": [
+      "Extract source data",
+      "Transform & validate",
+      "Load destination",
+      "Monitor pipeline"
+    ],
+    "bars": [
+      37,
+      70,
+      63,
+      88
+    ],
+    "chips": [
+      "ETL / ELT",
+      "Data quality",
+      "Pipeline monitoring"
+    ]
+  },
+  "data-analytics-visualisation": {
+    "eyebrow": "BUSINESS INTELLIGENCE",
+    "heading": "Turn business information into a clearer picture",
+    "stats": [
+      [
+        "DATA",
+        "Connected sources"
+      ],
+      [
+        "ANALYSIS",
+        "Useful measures"
+      ],
+      [
+        "ACTION",
+        "Better decisions"
+      ]
+    ],
+    "steps": [
+      "Bring data together",
+      "Define key measures",
+      "Explore patterns",
+      "Act on insights"
+    ],
+    "bars": [
+      45,
+      76,
+      59,
+      93
+    ],
+    "chips": [
+      "Interactive dashboards",
+      "KPI reporting",
+      "Data storytelling"
+    ]
+  },
+  "hrms-business-systems": {
+    "eyebrow": "PEOPLE & OPERATIONS",
+    "heading": "Bring everyday team processes into one clear system",
+    "stats": [
+      [
+        "PEOPLE",
+        "Employee records"
+      ],
+      [
+        "PROCESS",
+        "Requests & approvals"
+      ],
+      [
+        "VISIBILITY",
+        "Team operations"
+      ]
+    ],
+    "steps": [
+      "Employee request",
+      "Manager review",
+      "HR / admin action",
+      "Status updated"
+    ],
+    "bars": [
+      40,
+      67,
+      83,
+      91
+    ],
+    "chips": [
+      "Role-based access",
+      "Approval workflows",
+      "Operational visibility"
+    ]
+  }
+};
