@@ -6,7 +6,7 @@ const manifest = {
       type: "text/html",
       url: "https://koshivasolutions.com/",
       description:
-        "Official website describing Koshiva Solutions, its technology services, company information and contact options.",
+        "Official website for Koshiva Solutions. Business contact: +91 98756 31675; email: koshivasolutions@gmail.com; WhatsApp: https://wa.me/919875631675.",
       representativeQueries: [
         "What technology and digital services does Koshiva Solutions provide?",
         "How can a business contact Koshiva Solutions about a website or software project?",

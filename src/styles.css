@@ -236,3 +236,6 @@ section[id]{scroll-margin-top:24px}
 .footer-social a span{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#8e79ef;color:#fff;font-weight:700;font-size:13px}
 @media(max-width:1000px){.service-visual{min-height:420px;max-width:680px;width:100%}}
 @media(max-width:650px){.service-visual{min-height:370px}.service-photo{height:360px}.visual-frame{left:9px;right:9px;bottom:13px}.visual-window{min-height:190px}.visual-sidebar{gap:13px;padding:10px 5px}.visual-main{padding:9px}.visual-heading b{font-size:12px}.visual-stats b{font-size:7px}.visual-chart{display:none}.visual-caption{bottom:-20px}}
+
+/* Public WhatsApp contact action */
+.whatsapp-link{display:inline-flex;margin-top:16px;border:1px solid #477f70;color:#b8ead9;background:#17352d55}.whatsapp-link:hover{border-color:#69c6a5;background:#1c493a88}
