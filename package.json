@@ -1,5 +1,17 @@
 {
-  "name":"koshiva-solutions-website","private":true,"version":"1.0.0","type":"module",
-  "scripts":{"dev":"vite","build":"vite build && node scripts/generate-service-pages.js","preview":"vite preview"},
-  "dependencies":{"@vitejs/plugin-react":"latest","vite":"latest","react":"latest","react-dom":"latest"}
+  "name": "koshiva-solutions-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/generate-service-pages.js && node scripts/validate-discovery-assets.js",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  }
 }
