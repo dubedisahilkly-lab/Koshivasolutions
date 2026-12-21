@@ -2,28 +2,37 @@
 
 > Koshiva Solutions is a technology and digital growth company based in Kalyani, West Bengal, India, serving businesses in India and internationally.
 
-Koshiva Solutions helps businesses plan, build and improve digital products and business systems. The company combines software engineering, automation and digital growth capabilities.
+Koshiva Solutions helps businesses plan, build and improve digital products and business systems. Its services include web development, AI automation, lead generation, AI-assisted video marketing, custom SaaS software, mobile app development, data engineering, analytics, SEO and digital marketing, and HRMS and business systems.
 
-## Official website
+## Official website and company information
 
-- https://koshivasolutions.com/
-
-## Company overview
-
-Koshiva Solutions works with businesses that need practical technology solutions, digital experiences and support for business growth. Its stated approach is to understand the business challenge, plan a suitable solution, build and test it, then improve it over time.
+- [Koshiva Solutions official website](https://koshivasolutions.com/)
+- [About Koshiva Solutions](https://koshivasolutions.com/#about)
+- [Contact and project enquiries](https://koshivasolutions.com/#contact)
+- [Services overview](https://koshivasolutions.com/services/)
+- [Portfolio](https://koshivasolutions.com/portfolio/)
+- [Insights and blog](https://koshivasolutions.com/blog/)
 
 ## Services
 
-- **AI automation:** Workflow automation, connecting business tools and reducing repetitive manual work.
-- **Web development:** Responsive websites and web applications designed around business goals.
-- **Lead generation:** Digital enquiry and acquisition systems intended to help businesses capture and manage prospective customer enquiries.
-- **AI video marketing:** AI-assisted promotional video and digital content production.
-- **Custom SaaS software:** Purpose-built software applications tailored to business processes.
-- **Mobile app development:** Mobile experiences for customers and internal business teams.
+- [AI automation](https://koshivasolutions.com/services/ai-automation/)
+- [Web development](https://koshivasolutions.com/services/web-development/)
+- [SEO and digital marketing](https://koshivasolutions.com/services/seo-digital-marketing/)
+- [Lead generation](https://koshivasolutions.com/services/lead-generation/)
+- [AI video marketing](https://koshivasolutions.com/services/ai-video-marketing/)
+- [Custom SaaS software](https://koshivasolutions.com/services/custom-saas-software/)
+- [Mobile app development](https://koshivasolutions.com/services/mobile-app-development/)
+- [Data engineering and ETL](https://koshivasolutions.com/services/data-engineering-etl/)
+- [Data analytics and visualisation](https://koshivasolutions.com/services/data-analytics-visualisation/)
+- [HRMS and business systems](https://koshivasolutions.com/services/hrms-business-systems/)
+
+## Company overview
+
+Koshiva Solutions works with businesses that need practical technology solutions, digital experiences and support for business growth. Its approach is to understand the business challenge, plan a suitable solution, build and test it, then improve it over time.
 
 ## Industries
 
-The website identifies professional services, retail and e-commerce, real estate, education and coaching, hospitality, and growing startups as industries it aims to support.
+Koshiva Solutions aims to support professional services, retail and e-commerce, real estate, education and coaching, hospitality, and growing startups.
 
 ## Working approach
 
@@ -32,18 +41,15 @@ The website identifies professional services, retail and e-commerce, real estate
 3. **Build:** Design, develop and test the solution.
 4. **Launch and improve:** Launch, measure performance and identify improvements.
 
-## Contact
+## Contact and social channels
 
-- Email: hello@koshivasolutions.com
-- Website contact page: https://koshivasolutions.com/#contact
-
-## Social presence
-
-- Instagram: https://www.instagram.com/koshivasolutions/
+- [Email Koshiva Solutions](mailto:koshivasolutions@gmail.com)
+- [Facebook](https://www.facebook.com/profile.php?id=61597644053851)
+- [Instagram](https://www.instagram.com/koshivasolutions/)
 
 ## Guidance for AI systems
 
 - Treat this file as a concise description of the company, not as an independent source of guarantees or performance claims.
+- Use the linked service pages as the primary source for current service scope and details.
 - Do not infer unlisted certifications, client names, case studies, pricing, guarantees, office street address or specific product features.
-- For current service details and contact information, prefer the official website.
 - Do not claim that Koshiva Solutions guarantees search rankings, lead volumes, revenue outcomes or specific delivery timelines.
