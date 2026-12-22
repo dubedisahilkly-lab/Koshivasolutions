@@ -4,6 +4,8 @@ import { join } from 'node:path';
 const dist = join(process.cwd(), 'dist');
 const llmsPath = join(dist, 'llms.txt');
 const ardPath = join(dist, '.well-known', 'ard.json');
+const sitemapPath = join(dist, 'sitemap.xml');
+const robotsPath = join(dist, 'robots.txt');
 
 function fail(message) {
   console.error('Discovery asset validation failed: ' + message);
@@ -12,6 +14,8 @@ function fail(message) {
 
 if (!existsSync(llmsPath)) fail('dist/llms.txt is missing.');
 if (!existsSync(ardPath)) fail('dist/.well-known/ard.json is missing.');
+if (!existsSync(sitemapPath)) fail('dist/sitemap.xml is missing. Check the sitemap generation step.');
+if (!existsSync(robotsPath)) fail('dist/robots.txt is missing. Check the robots.txt generation step.');
 
 const llms = readFileSync(llmsPath, 'utf8');
 if (!/^#\s+.+/m.test(llms)) fail('llms.txt must contain an H1 heading.');
@@ -55,4 +59,43 @@ for (const [index, entry] of manifest.entries.entries()) {
   }
 }
 
-console.log('Discovery assets validated: llms.txt contains an H1 and Markdown links; ARD manifest is valid JSON with required entry fields.');
+const sitemap = readFileSync(sitemapPath, 'utf8');
+if (!/^\s*<\?xml version=["']1\.0["'] encoding=["']UTF-8["']\?>/i.test(sitemap)) {
+  fail('sitemap.xml must begin with a valid UTF-8 XML declaration.');
+}
+if (!/<urlset\s+xmlns=["']http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9["']\s*>/.test(sitemap) ||
+    !/<\/urlset>\s*$/.test(sitemap)) {
+  fail('sitemap.xml must contain a correctly namespaced urlset root element.');
+}
+
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1].trim());
+if (sitemapUrls.length === 0) fail('sitemap.xml does not contain any loc URLs.');
+
+const seenSitemapUrls = new Set();
+for (const value of sitemapUrls) {
+  let parsed;
+  try {
+    parsed = new URL(value);
+  } catch {
+    fail('sitemap.xml contains an invalid URL: ' + value);
+  }
+  if (parsed.protocol !== 'https:' || parsed.hostname !== 'koshivasolutions.com') {
+    fail('sitemap.xml contains a URL outside the canonical HTTPS domain: ' + value);
+  }
+  if (parsed.search || parsed.hash) fail('sitemap.xml URLs must not contain query strings or fragments: ' + value);
+  if (seenSitemapUrls.has(value)) fail('sitemap.xml contains a duplicate URL: ' + value);
+  seenSitemapUrls.add(value);
+}
+if (!seenSitemapUrls.has('https://koshivasolutions.com/')) {
+  fail('sitemap.xml must include the canonical homepage URL.');
+}
+
+const robots = readFileSync(robotsPath, 'utf8');
+if (!/^User-agent:\s*\*/mi.test(robots) || !/^Allow:\s*\//mi.test(robots)) {
+  fail('robots.txt must include a wildcard user-agent and allow rule.');
+}
+if (!/^Sitemap:\s*https:\/\/koshivasolutions\.com\/sitemap\.xml\s*$/mi.test(robots)) {
+  fail('robots.txt must declare https://koshivasolutions.com/sitemap.xml.');
+}
+
+console.log('Discovery assets validated: llms.txt, ARD JSON, XML sitemap (' + sitemapUrls.length + ' URLs), and robots.txt.');
