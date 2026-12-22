@@ -18,8 +18,8 @@ if (!existsSync(sitemapPath)) fail('dist/sitemap.xml is missing. Check the sitem
 if (!existsSync(robotsPath)) fail('dist/robots.txt is missing. Check the robots.txt generation step.');
 
 const llms = readFileSync(llmsPath, 'utf8');
-if (!/^#\\s+.+/m.test(llms)) fail('llms.txt must contain an H1 heading.');
-if (!/^\\s*-\\s+\\[[^\\]]+\\]\\(https?:\\/\\/[^)]+\\)/m.test(llms)) {
+if (!/^#\s+.+/m.test(llms)) fail('llms.txt must contain an H1 heading.');
+if (!/^\s*-\s+\[[^\]]+\]\(https?:\/\/[^)]+\)/m.test(llms)) {
   fail('llms.txt must contain at least one Markdown hyperlink.');
 }
 
@@ -60,15 +60,15 @@ for (const [index, entry] of manifest.entries.entries()) {
 }
 
 const sitemap = readFileSync(sitemapPath, 'utf8');
-if (!/^\\s*<\\?xml version=["']1\\.0["'] encoding=["']UTF-8["']\\?>/i.test(sitemap)) {
+if (!/^\s*<\?xml version=["']1\.0["'] encoding=["']UTF-8["']\?>/i.test(sitemap)) {
   fail('sitemap.xml must begin with a valid UTF-8 XML declaration.');
 }
-if (!/<urlset\\s+xmlns=["']http:\\/\\/www\\.sitemaps\\.org\\/schemas\\/sitemap\\/0\\.9["']\\s*>/.test(sitemap) ||
-    !/<\\/urlset>\\s*$/.test(sitemap)) {
+if (!/<urlset\s+xmlns=["']http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9["']\s*>/.test(sitemap) ||
+    !/<\/urlset>\s*$/.test(sitemap)) {
   fail('sitemap.xml must contain a correctly namespaced urlset root element.');
 }
 
-const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(match => match[1].trim());
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1].trim());
 if (sitemapUrls.length === 0) fail('sitemap.xml does not contain any loc URLs.');
 
 const seenSitemapUrls = new Set();
@@ -91,10 +91,10 @@ if (!seenSitemapUrls.has('https://koshivasolutions.com/')) {
 }
 
 const robots = readFileSync(robotsPath, 'utf8');
-if (!/^User-agent:\\s*\\*/mi.test(robots) || !/^Allow:\\s*\\//mi.test(robots)) {
+if (!/^User-agent:\s*\*/mi.test(robots) || !/^Allow:\s*\//mi.test(robots)) {
   fail('robots.txt must include a wildcard user-agent and allow rule.');
 }
-if (!/^Sitemap:\\s*https:\\/\\/koshivasolutions\\.com\\/sitemap\\.xml\\s*$/mi.test(robots)) {
+if (!/^Sitemap:\s*https:\/\/koshivasolutions\.com\/sitemap\.xml\s*$/mi.test(robots)) {
   fail('robots.txt must declare https://koshivasolutions.com/sitemap.xml.');
 }
 
