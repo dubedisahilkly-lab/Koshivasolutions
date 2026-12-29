@@ -241,3 +241,13 @@ body{background:var(--navy)}
 @media(max-width:760px){.service-example-grid{grid-template-columns:1fr 1fr}.service-workflow-nodes{grid-template-columns:repeat(2,minmax(0,1fr))}.service-workflow-nodes:before{display:none}.service-workflow-nodes li{animation:none;min-height:84px}}
 @media(max-width:520px){.service-example-grid{grid-template-columns:1fr}.service-example-grid>article{padding:18px}.service-workflow-head{display:block}.service-workflow-live{margin-top:14px}.service-workflow-nodes li{min-height:80px;padding:12px}.service-workflow-nodes li>b{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.service-example-grid>article,.service-workflow-panel:before,.service-workflow-nodes li{animation:none;transition:none}.service-example-grid>article:hover{transform:none}}
+
+/* Give the inner-page header even side insets and keep Home visible on mobile. */
+.header{padding-inline:clamp(10px,1.5vw,20px)}
+@media(max-width:650px){
+  .header .nav.page-nav{position:absolute;top:calc(100% - 1px);left:-12px;right:-12px;display:none;flex-direction:column;align-items:stretch;gap:8px;padding:14px}
+  .header .nav.page-nav.open{display:flex}
+  .header .nav.page-nav>a{display:flex;min-height:44px;align-items:center;padding:10px 12px}
+  .header .nav.page-nav .navcta{justify-content:center;padding:10px 12px}
+  .footer-grid>.footer-col:nth-child(3){grid-column:1/-1}
+}
