@@ -113,6 +113,7 @@ export function ServiceParticles() {
   const canvasRef = useRef(null);
   useEffect(() => {
     const canvas = canvasRef.current;
+    if (window.matchMedia('(max-width: 760px), (pointer: coarse)').matches) return;
     const page = canvas?.parentElement;
     const context = canvas?.getContext('2d', { alpha: true });
     if (!canvas || !page || !context) return;
