@@ -5,12 +5,109 @@
       "displayName": "Koshiva Solutions official website",
       "type": "text/html",
       "url": "https://koshivasolutions.com/",
-      "description": "Official website for Koshiva Solutions. Business contact: +91 98756 31675; email: koshivasolutions@gmail.com; WhatsApp: https://wa.me/919875631675.",
+      "description": "Official website, company information and contact details for Koshiva Solutions.",
       "representativeQueries": [
         "What technology and digital services does Koshiva Solutions provide?",
-        "How can a business contact Koshiva Solutions about a website or software project?",
-        "Which company provides web development and AI automation services in Kalyani, West Bengal?"
+        "How can a business contact Koshiva Solutions?"
       ]
+    },
+    {
+      "identifier": "urn:air:koshivasolutions.com:page:portfolio",
+      "displayName": "Koshiva Solutions portfolio",
+      "type": "text/html",
+      "url": "https://koshivasolutions.com/portfolio/",
+      "description": "Selected product and client website work by Koshiva Solutions."
+    },
+    {
+      "identifier": "urn:air:koshivasolutions.com:page:blogs",
+      "displayName": "Koshiva Solutions Blogs",
+      "type": "text/html",
+      "url": "https://koshivasolutions.com/blog/",
+      "description": "Business technology articles and updates from Koshiva Solutions."
+    },
+    {
+      "identifier": "urn:air:koshivasolutions.com:service:ai-automation",
+      "displayName": "AI Automation",
+      "type": "text/html",
+      "url": "https://koshivasolutions.com/services/ai-automation/",
+      "description": "Automate repetitive business tasks with practical AI workflows, connected tools and human-approved processes. Explore AI automation by Koshiva Solutions."
+    },
+    {
+      "identifier": "urn:air:koshivasolutions.com:service:web-development",
+      "displayName": "Web Development",
+      "type": "text/html",
+      "url": "https://koshivasolutions.com/services/web-development/",
+      "description": "Build a fast, responsive business website or web application with Koshiva Solutions. Strategy-led web development for companies in India and worldwide."
+    },
+    {
+      "identifier": "urn:air:koshivasolutions.com:service:seo-digital-marketing",
+      "displayName": "SEO & Digital Marketing",
+      "type": "text/html",
+      "url": "https://koshivasolutions.com/services/seo-digital-marketing/",
+      "description": "Improve your website's search visibility with practical SEO and digital marketing. Technical SEO, content planning and measurable growth support."
+    },
+    {
+      "identifier": "urn:air:koshivasolutions.com:service:lead-generation",
+      "displayName": "Lead Generation",
+      "type": "text/html",
+      "url": "https://koshivasolutions.com/services/lead-generation/",
+      "description": "Build a more organised lead generation system with Koshiva Solutions. Improve prospect discovery, enquiry capture, qualification and follow-up."
+    },
+    {
+      "identifier": "urn:air:koshivasolutions.com:service:ai-video-marketing",
+      "displayName": "AI Video Marketing",
+      "type": "text/html",
+      "url": "https://koshivasolutions.com/services/ai-video-marketing/",
+      "description": "Create AI-assisted promotional videos and social content for your brand with Koshiva Solutions. Plan, produce and adapt video creative for digital channels."
+    },
+    {
+      "identifier": "urn:air:koshivasolutions.com:service:custom-saas-software",
+      "displayName": "Custom SaaS & Software",
+      "type": "text/html",
+      "url": "https://koshivasolutions.com/services/custom-saas-software/",
+      "description": "Build custom business software, SaaS platforms and web applications around your workflows. Plan, develop and improve your product with Koshiva Solutions."
+    },
+    {
+      "identifier": "urn:air:koshivasolutions.com:service:mobile-app-development",
+      "displayName": "Mobile App Development",
+      "type": "text/html",
+      "url": "https://koshivasolutions.com/services/mobile-app-development/",
+      "description": "Plan and build mobile app experiences for customers and teams with Koshiva Solutions. Product-focused app development from requirements to release."
+    },
+    {
+      "identifier": "urn:air:koshivasolutions.com:service:data-engineering-etl",
+      "displayName": "Data Engineering & ETL",
+      "type": "text/html",
+      "url": "https://koshivasolutions.com/services/data-engineering-etl/",
+      "description": "Connect business data with reliable ETL pipelines and data engineering. Build cleaner, more dependable data flows with Koshiva Solutions."
+    },
+    {
+      "identifier": "urn:air:koshivasolutions.com:service:data-analytics-visualisation",
+      "displayName": "Data Analytics & Visualisation",
+      "type": "text/html",
+      "url": "https://koshivasolutions.com/services/data-analytics-visualisation/",
+      "description": "Turn business data into useful dashboards, reports and analysis. Koshiva Solutions helps teams understand performance and make informed decisions."
+    },
+    {
+      "identifier": "urn:air:koshivasolutions.com:service:hrms-business-systems",
+      "displayName": "HRMS & Business Systems",
+      "type": "text/html",
+      "url": "https://koshivasolutions.com/services/hrms-business-systems/",
+      "description": "Streamline HR and everyday business operations with connected systems built around your processes. Explore HRMS and business software by Koshiva."
+    },
+    {
+      "identifier": "urn:air:koshivasolutions.com:service:technology-consulting",
+      "displayName": "Technology Consulting",
+      "type": "text/html",
+      "url": "https://koshivasolutions.com/services/technology-consulting/",
+      "description": "Get practical technology guidance, architecture reviews and digital roadmaps aligned with your business goals from Koshiva Solutions."
+    },
+    {
+      "identifier": "urn:air:koshivasolutions.com:service:cybersecurity-digital-trust",
+      "displayName": "Cybersecurity & Digital Trust",
+      "type": "text/html",
+      "url": "https://koshivasolutions.com/services/cybersecurity-digital-trust/",
+      "description": "Improve cybersecurity awareness, access practices and digital readiness with practical guidance from Koshiva Solutions."
     }
   ]
 }

@@ -1,25 +1,32 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
 export function Motion() {
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray('.heading, .portfolio-card, .service-hub-card, .article-card, .product-card, .steps article').forEach(el => {
-        gsap.from(el, { opacity: 0, y: 32, duration: .75, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+    if (window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 760px), (pointer: coarse)').matches) return;
+    let alive = true;
+    let cleanup = () => {};
+    Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([gsapModule, triggerModule]) => {
+      if (!alive) return;
+      const gsap = gsapModule.gsap || gsapModule.default;
+      const ScrollTrigger = triggerModule.ScrollTrigger;
+      gsap.registerPlugin(ScrollTrigger);
+      let removePointer = () => {};
+      const ctx = gsap.context(() => {
+        gsap.utils.toArray('.heading, .portfolio-card, .service-hub-card, .article-card, .product-card, .steps article').forEach(el => {
+          gsap.from(el, { opacity: 0, y: 32, duration: .75, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+        });
+        const art = document.querySelector('.hero .art');
+        if (art) {
+          const x = gsap.quickTo(art, 'rotationY', { duration: .7, ease: 'power3' });
+          const y = gsap.quickTo(art, 'rotationX', { duration: .7, ease: 'power3' });
+          const move = e => { x((e.clientX / innerWidth - .5) * 8); y((.5 - e.clientY / innerHeight) * 6); };
+          window.addEventListener('pointermove', move, { passive: true });
+          removePointer = () => window.removeEventListener('pointermove', move);
+        }
       });
-      const art = document.querySelector('.hero .art');
-      if (art && window.matchMedia('(pointer:fine)').matches) {
-        const x = gsap.quickTo(art, 'rotationY', { duration: .7, ease: 'power3' });
-        const y = gsap.quickTo(art, 'rotationX', { duration: .7, ease: 'power3' });
-        const move = e => { x((e.clientX / innerWidth - .5) * 8); y((.5 - e.clientY / innerHeight) * 6); };
-        window.addEventListener('pointermove', move, { passive: true });
-        return () => window.removeEventListener('pointermove', move);
-      }
-    });
-    return () => ctx.revert();
+      cleanup = () => { removePointer(); ctx.revert(); };
+      if (!alive) cleanup();
+    }).catch(() => {});
+    return () => { alive = false; cleanup(); };
   }, []);
   return null;
 }
@@ -75,7 +82,7 @@ export function HeroGlobe() {
   function releaseStar(event) {
     if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const now = performance.now();
-    if (now - lastSpark.current < 42 || !globe.current) return;
+    if (now - lastSpark.current < 80 || !globe.current) return;
     lastSpark.current = now;
     const bounds = globe.current.getBoundingClientRect();
     const star = document.createElement('i');
@@ -110,6 +117,8 @@ export function ServiceParticles() {
     const context = canvas?.getContext('2d', { alpha: true });
     if (!canvas || !page || !context) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lowPower = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+    const animate = !reduced && !lowPower;
     const pointer = { x: -1000, y: -1000, active: false };
     let particles = [];
     let width = 0;
@@ -127,7 +136,7 @@ export function ServiceParticles() {
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const count = Math.max(24, Math.min(54, Math.round(width * height / 42000)));
+      const count = lowPower ? 16 : Math.max(24, Math.min(42, Math.round(width * height / 56000)));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -174,7 +183,7 @@ export function ServiceParticles() {
     };
     const tick = now => {
       frame = 0;
-      if (!visible || document.hidden || reduced) return;
+      if (!visible || document.hidden || !animate) return;
       if (now - lastFrame >= 48) {
         paint(now, true);
         lastFrame = now;
@@ -182,16 +191,16 @@ export function ServiceParticles() {
       frame = requestAnimationFrame(tick);
     };
     const start = () => {
-      if (visible && !document.hidden && !reduced && !frame) frame = requestAnimationFrame(tick);
+      if (visible && !document.hidden && animate && !frame) frame = requestAnimationFrame(tick);
     };
     const onPointerMove = event => {
       const bounds = page.getBoundingClientRect();
       pointer.x = event.clientX - bounds.left;
       pointer.y = event.clientY - bounds.top;
       pointer.active = pointer.x >= 0 && pointer.y >= 0 && pointer.x <= width && pointer.y <= height;
-      if (reduced) paint(performance.now(), false);
+      if (reduced || lowPower) paint(performance.now(), false);
     };
-    const onPointerLeave = () => { pointer.active = false; if (reduced) paint(performance.now(), false); };
+    const onPointerLeave = () => { pointer.active = false; if (reduced || lowPower) paint(performance.now(), false); };
     const onVisibility = () => {
       if (document.hidden && frame) { cancelAnimationFrame(frame); frame = 0; }
       else start();

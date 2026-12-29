@@ -245,8 +245,9 @@ function ServiceHubPage(){
 
 function ServiceVisual({service}) {
   const visual = serviceVisuals[service.slug];
+  const image720 = visual.image.replace('w=1600&q=82','w=720&q=72');
   return <aside className={"service-visual scene-"+service.slug} aria-label={service.title+" service visual"}>
-    <div className="service-photo"><img src={visual.image} alt={visual.imageAlt} loading="eager" fetchPriority="high" decoding="async"/><span>{visual.eyebrow}</span></div>
+    <div className="service-photo"><img src={image720} srcSet={image720+' 720w, '+visual.image+' 1600w'} sizes="(max-width: 760px) 100vw, 50vw" alt={visual.imageAlt} loading="eager" fetchPriority="high" decoding="async"/><span>{visual.eyebrow}</span></div>
     <div className="visual-frame">
       <div className="visual-topbar"><span><i/> KOSHIVA / {visual.eyebrow}</span><small>CONCEPT PREVIEW</small></div>
       <div className="visual-window">

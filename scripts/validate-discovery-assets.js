@@ -1,5 +1,6 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { servicesData } from '../src/services.js';
 
 const dist = join(process.cwd(), 'dist');
 const llmsPath = join(dist, 'llms.txt');
@@ -89,6 +90,14 @@ for (const value of sitemapUrls) {
 if (!seenSitemapUrls.has('https://koshivasolutions.com/')) {
   fail('sitemap.xml must include the canonical homepage URL.');
 }
+const requiredUrls = [
+  'https://koshivasolutions.com/',
+  'https://koshivasolutions.com/portfolio/',
+  'https://koshivasolutions.com/blog/',
+  'https://koshivasolutions.com/services/',
+  ...servicesData.map(service => 'https://koshivasolutions.com/services/' + service.slug + '/')
+];
+for (const url of requiredUrls) if (!seenSitemapUrls.has(url)) fail('sitemap.xml is missing current site URL: ' + url);
 
 const robots = readFileSync(robotsPath, 'utf8');
 if (!/^User-agent:\s*\*/mi.test(robots) || !/^Allow:\s*\//mi.test(robots)) {
@@ -97,5 +106,15 @@ if (!/^User-agent:\s*\*/mi.test(robots) || !/^Allow:\s*\//mi.test(robots)) {
 if (!/^Sitemap:\s*https:\/\/koshivasolutions\.com\/sitemap\.xml\s*$/mi.test(robots)) {
   fail('robots.txt must declare https://koshivasolutions.com/sitemap.xml.');
 }
+if (!/^User-agent:\s*OAI-SearchBot\s*$/mi.test(robots) || !/^Allow:\s*\/\s*$/mi.test(robots)) {
+  fail('robots.txt must explicitly allow OAI-SearchBot to crawl public pages.');
+}
+
+for (const service of servicesData) {
+  const url = 'https://koshivasolutions.com/services/' + service.slug + '/';
+  if (!llms.includes('(' + url + ')')) fail('llms.txt is missing service: ' + service.slug);
+  if (!manifest.entries.some(entry => entry.url === url)) fail('ARD manifest is missing service: ' + service.slug);
+}
+if (!llms.includes('[Blogs](https://koshivasolutions.com/blog/)')) fail('llms.txt must use the current Blogs route.');
 
 console.log('Discovery assets validated: llms.txt, ARD JSON, XML sitemap (' + sitemapUrls.length + ' URLs), and robots.txt.');
