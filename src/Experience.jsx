@@ -83,7 +83,7 @@ export function HeroGlobe() {
     star.setAttribute('aria-hidden', 'true');
     star.style.left = `${event.clientX - bounds.left}px`;
     star.style.top = `${event.clientY - bounds.top}px`;
-    star.style.setProperty('--spark-size', `${4 + Math.random() * 7}px`);
+    star.style.setProperty('--spark-size', `${6 + Math.random() * 8}px`);
     star.style.setProperty('--spark-color', ['#f6f8ff', '#ff83b5', '#87dfff'][Math.floor(Math.random() * 3)]);
     star.style.setProperty('--spark-dx', `${Math.random() * 56 - 28}px`);
     star.style.setProperty('--spark-dy', `${Math.random() * 56 - 28}px`);
