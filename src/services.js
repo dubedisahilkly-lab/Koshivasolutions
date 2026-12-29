@@ -1,7 +1,7 @@
 export const servicesData = [
   {
     slug:"ai-automation", title:"AI Automation", category:"AI & intelligent workflows",
-    metaTitle:"AI Automation Services for Businesses | Koshiva Solutions",
+    metaTitle:"AI & n8n Workflow Automation | Koshiva Solutions",
     metaDescription:"Automate repetitive business tasks with practical AI workflows, connected tools and human-approved processes. Explore AI automation by Koshiva Solutions.",
     h1:"AI automation that gives your team time back.",
     intro:"Reduce repetitive work, connect disconnected tools and make everyday operations easier to manage with practical AI automation built around your business.",
@@ -20,7 +20,7 @@ export const servicesData = [
   },
   {
     slug:"web-development", title:"Web Development", category:"Websites & digital experiences",
-    metaTitle:"Website Development Services for Businesses | Koshiva Solutions",
+    metaTitle:"Website Development & Web Apps | Koshiva Solutions",
     metaDescription:"Build a fast, responsive business website or web application with Koshiva Solutions. Strategy-led web development for companies in India and worldwide.",
     h1:"Web development built around your business goals.",
     intro:"Create a professional digital presence with a responsive website or web application that explains your value, builds trust and makes it easy for customers to take action.",
@@ -39,7 +39,7 @@ export const servicesData = [
   },
   {
     slug:"seo-digital-marketing", title:"SEO & Digital Marketing", category:"Search visibility & digital growth",
-    metaTitle:"SEO & Digital Marketing Services | Koshiva Solutions",
+    metaTitle:"SEO Services & Digital Marketing | Koshiva Solutions",
     metaDescription:"Improve your website's search visibility with practical SEO and digital marketing. Technical SEO, content planning and measurable growth support.",
     h1:"SEO and digital marketing with a clear growth purpose.",
     intro:"Help the right people discover your business through a stronger search presence, useful content and digital campaigns built around real customer intent.",
@@ -58,7 +58,7 @@ export const servicesData = [
   },
   {
     slug:"lead-generation", title:"Lead Generation", category:"Customer acquisition systems",
-    metaTitle:"Lead Generation Services for Businesses | Koshiva Solutions",
+    metaTitle:"Lead Generation Services | Koshiva Solutions",
     metaDescription:"Build a more organised lead generation system with Koshiva Solutions. Improve prospect discovery, enquiry capture, qualification and follow-up.",
     h1:"A more organised way to find and convert prospects.",
     intro:"Bring prospect research, enquiry capture and follow-up into a clearer process so your team can spend more time on relevant conversations.",
@@ -77,7 +77,7 @@ export const servicesData = [
   },
   {
     slug:"ai-video-marketing", title:"AI Video Marketing", category:"Creative content & promotion",
-    metaTitle:"AI Video Marketing & Promotional Video Services | Koshiva",
+    metaTitle:"AI Video Marketing Services | Koshiva Solutions",
     metaDescription:"Create AI-assisted promotional videos and social content for your brand with Koshiva Solutions. Plan, produce and adapt video creative for digital channels.",
     h1:"AI-powered video content made for your brand.",
     intro:"Turn product features, services and business stories into engaging short-form promotional videos designed for the platforms where your audience spends time.",
@@ -96,7 +96,7 @@ export const servicesData = [
   },
   {
     slug:"custom-saas-software", title:"Custom SaaS & Software", category:"Custom business software",
-    metaTitle:"Custom Software & SaaS Development Services | Koshiva",
+    metaTitle:"Custom Software & SaaS Development | Koshiva Solutions",
     metaDescription:"Build custom business software, SaaS platforms and web applications around your workflows. Plan, develop and improve your product with Koshiva Solutions.",
     h1:"Custom software shaped around how your business works.",
     intro:"Replace disconnected tools and workarounds with software designed for your processes, users and future plans—from internal systems to SaaS products.",
@@ -153,7 +153,7 @@ export const servicesData = [
   },
   {
     slug:"data-analytics-visualisation", title:"Data Analytics & Visualisation", category:"Business intelligence & insights",
-    metaTitle:"Data Analytics & Dashboard Services | Koshiva Solutions",
+    metaTitle:"Business Analytics & Dashboards | Koshiva Solutions",
     metaDescription:"Turn business data into useful dashboards, reports and analysis. Koshiva Solutions helps teams understand performance and make informed decisions.",
     h1:"Make business data easier to understand and use.",
     intro:"Turn scattered numbers into clear reports, dashboards and analysis that help your team understand performance and make more informed decisions.",
@@ -172,7 +172,7 @@ export const servicesData = [
   },
   {
     slug:"hrms-business-systems", title:"HRMS & Business Systems", category:"People operations & workflows",
-    metaTitle:"HRMS & Business Systems Development | Koshiva Solutions",
+    metaTitle:"HRMS & Workflow Systems | Koshiva Solutions",
     metaDescription:"Streamline HR and everyday business operations with connected systems built around your processes. Explore HRMS and business software by Koshiva.",
     h1:"Connected systems for smoother people and business operations.",
     intro:"Organise everyday people operations and internal workflows with business systems designed around the way your organisation manages information and work.",
@@ -191,7 +191,7 @@ export const servicesData = [
   },
   {
     slug:"technology-consulting", title:"Technology Consulting", category:"Technology strategy & planning",
-    metaTitle:"Technology Consulting & Digital Roadmaps | Koshiva Solutions",
+    metaTitle:"Technology Consulting Services | Koshiva Solutions",
     metaDescription:"Get practical technology guidance, architecture reviews and digital roadmaps aligned with your business goals from Koshiva Solutions.",
     h1:"Make confident technology decisions for what comes next.",
     intro:"Turn technology questions into a practical plan with independent guidance on tools, architecture, integrations and the next steps for your business.",
@@ -210,7 +210,7 @@ export const servicesData = [
   },
   {
     slug:"cybersecurity-digital-trust", title:"Cybersecurity & Digital Trust", category:"Security readiness & resilience",
-    metaTitle:"Cybersecurity Readiness & Digital Trust Services | Koshiva Solutions",
+    metaTitle:"Cybersecurity Readiness | Koshiva Solutions",
     metaDescription:"Improve cybersecurity awareness, access practices and digital readiness with practical guidance from Koshiva Solutions.",
     h1:"Build safer digital habits into everyday work.",
     intro:"Review everyday security practices, strengthen staff awareness and plan sensible improvements to protect business accounts, information and digital workflows.",
@@ -456,7 +456,7 @@ export const serviceVisuals = {
   },
   "mobile-app-development": {
     "eyebrow": "MOBILE PRODUCT EXPERIENCE",
-    "image": "https://images.unsplash.com/photo-1778146476147-5f8d4bd03c79?auto=format&fit=crop&w=1600&q=82",
+    "image": "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1600&q=82",
     "imageAlt": "Mobile app development workspace with laptop and phone",
     "heading": "Useful experiences designed for the device in hand",
     "stats": [

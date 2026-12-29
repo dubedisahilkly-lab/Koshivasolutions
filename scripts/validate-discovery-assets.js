@@ -1,6 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { servicesData } from '../src/services.js';
+import { servicesData, serviceVisuals } from '../src/services.js';
+import { servicePageContent } from '../src/service-content.js';
 
 const dist = join(process.cwd(), 'dist');
 const llmsPath = join(dist, 'llms.txt');
@@ -121,11 +122,37 @@ if (!/^User-agent:\s*OAI-SearchBot\s*$/mi.test(robots) || !/^Allow:\s*\/\s*$/mi.
   fail('robots.txt must explicitly allow OAI-SearchBot to crawl public pages.');
 }
 
+const serviceImages = new Set();
 for (const service of servicesData) {
   const url = 'https://koshivasolutions.com/services/' + service.slug + '/';
   if (!llms.includes('(' + url + ')')) fail('llms.txt is missing service: ' + service.slug);
   if (!manifest.entries.some(entry => entry.url === url)) fail('ARD manifest is missing service: ' + service.slug);
-}
-if (!llms.includes('[Blogs](https://koshivasolutions.com/blog/)')) fail('llms.txt must use the current Blogs route.');
+  const details = servicePageContent[service.slug];
+  if (!details) fail('Service page content is missing: ' + service.slug);
+  const serviceHtmlPath = join(dist, 'services', service.slug, 'index.html');
+  if (!existsSync(serviceHtmlPath)) fail('Static service page is missing: ' + service.slug);
+  const serviceHtml = readFileSync(serviceHtmlPath, 'utf8');
+  for (const copy of [details.flowLabel, details.examples[0][0], details.differentiator]) {
+    if (!serviceHtml.includes(copy)) fail('Static service page is missing tailored copy: ' + service.slug);
+  }
+  const image = serviceVisuals[service.slug]?.image;
+  if (!image) fail('Service visual is missing: ' + service.slug);
+  if (serviceImages.has(image)) fail('Service visual image is reused: ' + service.slug);
+  serviceImages.add(image);
+}const serviceImageUrls = new Set();
+for (const service of servicesData) {
+  const details = servicePageContent[service.slug];
+  if (!details) fail('Service page content is missing: ' + service.slug);
+  const pagePath = join(dist, 'services', service.slug, 'index.html');
+  if (!existsSync(pagePath)) fail('Static service page is missing: ' + service.slug);
+  const html = readFileSync(pagePath, 'utf8');
+  for (const phrase of [details.flowLabel, details.examples[0][0], details.differentiator]) {
+    if (!html.includes(phrase)) fail('Static page is missing tailored copy: ' + service.slug);
+  }
+  const image = serviceVisuals[service.slug]?.image;
+  if (!image) fail('Service page is missing its visual: ' + service.slug);
+  if (serviceImageUrls.has(image)) fail('Service image is reused: ' + service.slug);
+  serviceImageUrls.add(image);
+}if (!llms.includes('[Blogs](https://koshivasolutions.com/blog/)')) fail('llms.txt must use the current Blogs route.');
 
 console.log('Discovery assets validated: llms.txt, ARD JSON, XML sitemap (' + sitemapUrls.length + ' URLs), and robots.txt.');
