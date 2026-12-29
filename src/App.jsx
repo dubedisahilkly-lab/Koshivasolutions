@@ -174,10 +174,59 @@ const articles=[
 {id:'website',category:'WEB DEVELOPMENT',title:'What makes a business website turn visits into enquiries?',intro:'A business website should answer three questions quickly: what do you offer, who do you help and what should a visitor do next? A beautiful interface matters, but clarity and trust make it useful.',points:[['Lead with a clear promise','Explain the outcome you help customers achieve. Avoid vague headlines that could describe any company.'],['Make services easy to understand','Describe the customer problem, the solution and the benefit in plain language.'],['Show proof honestly','Use real work, product screenshots, client feedback with permission and specific deliverables. Never invent testimonials or results.'],['Repeat a clear next step','Offer a relevant action such as requesting a quote, booking a consultation or sending a project brief.'],['Make it fast and usable','Check mobile layouts, image sizes, accessibility, form reliability and analytics before sending paid traffic.']]},
 {id:'software',category:'BUSINESS SOFTWARE',title:'When spreadsheets stop being enough: signs it is time for custom software',intro:'Spreadsheets are useful and flexible. But as a business grows, disconnected sheets can make it harder to keep records consistent, understand current operations and coordinate a team.',points:[['The same information is entered repeatedly','Duplicate entry increases effort and creates mismatched records.'],['You cannot see the current picture','If stock, payments, orders or customer status live in separate files, reporting becomes slow and uncertain.'],['Access and accountability are unclear','Teams need role-based access, clear ownership and a reliable history of important changes.'],['Your process is unique','When off-the-shelf tools force awkward workarounds, a tailored system may fit better.'],['Define the business case first','Compare build and maintenance costs with time saved, error reduction and the value of better visibility. Custom software is not automatically the right answer.']]}
 ];
+function InlineArticleText({text}) {
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^\s)]+\))/g).filter(Boolean);
+  return parts.map((part, index) => {
+    if (part.startsWith('**') && part.endsWith('**')) return <strong key={index}>{part.slice(2, -2)}</strong>;
+    if (part.startsWith('*') && part.endsWith('*')) return <em key={index}>{part.slice(1, -1)}</em>;
+    if (part.startsWith('`') && part.endsWith('`')) return <code key={index}>{part.slice(1, -1)}</code>;
+    const link = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if (link) return <a key={index} href={link[2]} target="_blank" rel="noopener noreferrer">{link[1]}</a>;
+    return part;
+  });
+}
+
+function ArticleContent({content}) {
+  const lines = content.replace(/\r/g, '').split('\n');
+  const blocks = [];
+  let index = 0;
+  while (index < lines.length) {
+    const line = lines[index].trim();
+    if (!line) { index++; continue; }
+    const heading = line.match(/^(#{1,3})\s+(.+)$/);
+    if (heading) {
+      const Tag = heading[1].length === 1 ? 'h3' : 'h4';
+      blocks.push(<Tag key={index}><InlineArticleText text={heading[2]}/></Tag>);
+      index++;
+      continue;
+    }
+    if (/^>\s?/.test(line)) {
+      const quote = [];
+      while (index < lines.length && /^\s*>/.test(lines[index])) quote.push(lines[index++].replace(/^\s*>\s?/, ''));
+      blocks.push(<blockquote key={index}><InlineArticleText text={quote.join(' ')}/></blockquote>);
+      continue;
+    }
+    const unordered = /^[-*]\s+/.test(line), ordered = /^\d+\.\s+/.test(line);
+    if (unordered || ordered) {
+      const items = [];
+      const pattern = unordered ? /^[-*]\s+/ : /^\d+\.\s+/;
+      while (index < lines.length && pattern.test(lines[index].trim())) items.push(lines[index++].trim().replace(pattern, ''));
+      const List = ordered ? 'ol' : 'ul';
+      blocks.push(<List key={index}>{items.map((item, itemIndex) => <li key={itemIndex}><InlineArticleText text={item}/></li>)}</List>);
+      continue;
+    }
+    const paragraph = [line];
+    index++;
+    while (index < lines.length && lines[index].trim() && !/^(#{1,3})\s+|^>\s?|^[-*]\s+|^\d+\.\s+/.test(lines[index].trim())) paragraph.push(lines[index++].trim());
+    blocks.push(<p key={index}><InlineArticleText text={paragraph.join(' ')}/></p>);
+  }
+  return <div className="published-content">{blocks}</div>;
+}
+
 function BlogPage(){
   const [published, setPublished] = useState([]);
   useEffect(() => { const controller = new AbortController(); fetch('/api/blog', { signal: controller.signal }).then(r => r.ok ? r.json() : { posts: [] }).then(data => setPublished(Array.isArray(data.posts) ? data.posts : [])).catch(() => {}); return () => controller.abort(); }, []);
-  return <><PageHeader/><main className="inner-page wrap"><div className="eyebrow">THE KOSHIVA JOURNAL</div><h1>Ideas for a <em>smarter business.</em></h1><p className="page-lead">Practical thinking on websites, automation, software and digital growth—written to help you make better technology decisions.</p><div className="article-list">{published.map(a => <article className="article-card published-card" id={a.slug} key={a.slug}><div className="article-index">✳</div><div className="article-body"><small>{a.category} · {new Date(a.publishedAt).toLocaleDateString('en', {year:'numeric',month:'short',day:'numeric'})}</small><h2>{a.title}</h2>{a.imageUrl && <img className="article-image" src={a.imageUrl} alt={a.imageAlt || ''} loading="lazy"/>}<p className="article-intro">{a.excerpt}</p><div className="published-content">{a.content.split(/\n\s*\n/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}</div></div></article>)}{articles.map((a,i)=><article className="article-card" id={a.id} key={a.id}><div className="article-index">0{i+1}</div><div className="article-body"><small>{a.category} · KOSHIVA INSIGHTS</small><h2>{a.title}</h2><p className="article-intro">{a.intro}</p><div className="article-points">{a.points.map(([heading,body])=><div key={heading}><h3>{heading}</h3><p>{body}</p></div>)}</div></div></article>)}</div><section className="portfolio-cta"><div><div className="eyebrow">PUT AN IDEA INTO ACTION</div><h2>Need a partner to <em>make it happen?</em></h2><p>Let’s talk about your business goals and the right next step.</p></div><a className="btn primary" href="/#contact">Talk to Koshiva ↗</a></section></main><PageFooter/></>;}
+  return <><PageHeader/><main className="inner-page wrap"><div className="eyebrow">THE KOSHIVA JOURNAL</div><h1>Ideas for a <em>smarter business.</em></h1><p className="page-lead">Practical thinking on websites, automation, software and digital growth—written to help you make better technology decisions.</p><div className="article-list">{published.map(a => <article className="article-card published-card" id={a.slug} key={a.slug}><div className="article-index">✳</div><div className="article-body"><small>{a.category} · {new Date(a.publishedAt).toLocaleDateString('en', {year:'numeric',month:'short',day:'numeric'})}</small><h2>{a.title}</h2><p className="article-intro">{a.excerpt}</p>{a.imageUrl && <figure className="article-figure"><img className="article-image" src={a.imageUrl} alt={a.imageAlt || ''} loading="lazy"/>{a.imageCaption && <figcaption>{a.imageCaption}</figcaption>}</figure>}<ArticleContent content={a.content}/></div></article>)}{articles.map((a,i)=><article className="article-card" id={a.id} key={a.id}><div className="article-index">0{i+1}</div><div className="article-body"><small>{a.category} · KOSHIVA INSIGHTS</small><h2>{a.title}</h2><p className="article-intro">{a.intro}</p><div className="article-points">{a.points.map(([heading,body])=><div key={heading}><h3>{heading}</h3><p>{body}</p></div>)}</div></div></article>)}</div><section className="portfolio-cta"><div><div className="eyebrow">PUT AN IDEA INTO ACTION</div><h2>Need a partner to <em>make it happen?</em></h2><p>Let’s talk about your business goals and the right next step.</p></div><a className="btn primary" href="/#contact">Talk to Koshiva ↗</a></section></main><PageFooter/></>;}
 
 
 function ServiceHubPage(){

@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS blog_posts (
   content TEXT NOT NULL,
   image_url TEXT,
   image_alt TEXT,
+  image_caption TEXT,
   published_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
