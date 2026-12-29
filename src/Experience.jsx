@@ -23,6 +23,15 @@ export function Motion() {
   }, []);
   return null;
 }
+export function PointerWords({ children }) {
+  const words = children.split(/(\s+)/);
+  function move(event) {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`);
+    event.currentTarget.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`);
+  }
+  return <span className="pointer-words" onPointerMove={move} aria-label={children}><span className="pointer-words-visual" aria-hidden="true">{words.map((word, index) => /^\s+$/.test(word) ? word : <span className="pointer-word" key={index}>{word}</span>)}</span></span>;
+}
 const products = [
   { name: 'Camera AI', number: '01', label: 'INTELLIGENT VISION', desc: 'Explore how AI-powered camera technology can support your business. Talk to our team about your use case and product capabilities.', icon: '◉' },
   { name: 'Pilot', number: '02', label: 'BUSINESS SOFTWARE', desc: 'Bring billing, inventory, customer dues and supplier payments together in a practical business workflow.', icon: '⌁' }
