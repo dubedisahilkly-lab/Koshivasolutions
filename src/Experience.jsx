@@ -112,6 +112,34 @@ export function HeroGlobe() {
 export function ServiceParticles() {
   const canvasRef = useRef(null);
   useEffect(() => {
+    const page = canvasRef.current?.parentElement;
+    if (!page || !window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
+    const stars = new Set();
+    let lastStar = 0;
+    const move = event => {
+      const now = performance.now();
+      if (event.pointerType === 'touch' || now - lastStar < 110 || stars.size >= 10) return;
+      lastStar = now;
+      const bounds = page.getBoundingClientRect();
+      const star = document.createElement('i');
+      star.className = 'service-pointer-star';
+      star.style.left = `${event.clientX - bounds.left}px`;
+      star.style.top = `${event.clientY - bounds.top}px`;
+      star.style.setProperty('--star-size', `${7 + Math.random() * 6}px`);
+      star.style.setProperty('--star-color', ['#32d7ff', '#4c97ff', '#ff4472', '#ff8bb2'][Math.floor(Math.random() * 4)]);
+      star.style.setProperty('--star-drift', `${Math.random() * 24 - 12}px`);
+      page.appendChild(star);
+      const timer = window.setTimeout(() => { star.remove(); stars.delete(entry); }, 850);
+      const entry = { star, timer };
+      stars.add(entry);
+    };
+    page.addEventListener('pointermove', move, { passive: true });
+    return () => {
+      page.removeEventListener('pointermove', move);
+      stars.forEach(({ star, timer }) => { window.clearTimeout(timer); star.remove(); });
+    };
+  }, []);
+  useEffect(() => {
     const canvas = canvasRef.current;
     if (window.matchMedia('(max-width: 760px), (pointer: coarse)').matches) return;
     const page = canvas?.parentElement;
@@ -146,7 +174,7 @@ export function ServiceParticles() {
         speed: .35 + Math.random() * .65,
         vx: (Math.random() - .5) * .12,
         vy: (Math.random() - .5) * .12,
-        hue: Math.random() > .58 ? 196 : 260
+        hue: [195, 210, 335, 350][Math.floor(Math.random() * 4)]
       }));
       paint(performance.now(), false);
     };

@@ -99,6 +99,17 @@ const requiredUrls = [
 ];
 for (const url of requiredUrls) if (!seenSitemapUrls.has(url)) fail('sitemap.xml is missing current site URL: ' + url);
 
+const crawlablePages = [
+  { path: join(dist, 'index.html'), label: 'homepage', expected: 'Technology built around' },
+  { path: join(dist, 'portfolio', 'index.html'), label: 'portfolio', expected: 'CS Cinematics' },
+  { path: join(dist, 'blog', 'index.html'), label: 'Blogs', expected: 'automation?' }
+];
+for (const page of crawlablePages) {
+  if (!existsSync(page.path)) fail('Static ' + page.label + ' page is missing.');
+  const html = readFileSync(page.path, 'utf8');
+  if (!/<h1\b/i.test(html)) fail('Static ' + page.label + ' page is missing its main heading.');
+  if (!html.includes(page.expected)) fail('Static ' + page.label + ' page is missing its expected summary content.');
+}
 const robots = readFileSync(robotsPath, 'utf8');
 if (!/^User-agent:\s*\*/mi.test(robots) || !/^Allow:\s*\//mi.test(robots)) {
   fail('robots.txt must include a wildcard user-agent and allow rule.');

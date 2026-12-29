@@ -1,0 +1,214 @@
+/* Koshiva brand palette and selected light sections */
+:root{--navy:#0a1530;--blue:#1257d6;--blue-soft:#8fbaff;--red:#dc143c;--ink:#0f1b33;--body:#4a5772;--paper:#fff;--mist:#f4f6fb;--rule:#dde3ee;--brand-gradient:linear-gradient(105deg,#dc143c,#1257d6)}
+body{background:var(--navy)}
+.hero h1 em,h2 em,.pointer-words-visual,.pointer-word,.client-showcase .client-intro h2 em,.products-head h2 em{background:none!important;color:var(--blue-soft)!important;-webkit-text-fill-color:currentColor!important}
+.pointer-words::before{display:none}
+.primary,.navcta{background:var(--blue);border:1px solid var(--blue);box-shadow:none;color:#fff}
+.primary:hover,.navcta:hover{background:#0d47b3;filter:none}
+.mark{box-shadow:none}
+.eyebrow{color:var(--blue-soft);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:24px;height:2px;background:var(--red);flex:none}
+.hero .eyebrow i{display:none}
+.strip,footer{background:var(--navy);border-color:#ffffff1a}
+.stripin i{color:var(--red)}
+.contactbox{background:#101f42;border-color:#ffffff1f;border-radius:14px}
+
+/* Light backgrounds on selected work, partnerships and blog previews. */
+.work-preview,.client-showcase,.insights-preview{background:var(--mist);color:var(--ink);border-color:var(--rule)}
+.work-preview .heading h2,.client-showcase .client-intro h2,.insights-preview .heading h2{color:var(--ink)}
+.work-preview .heading h2 :is(em,.pointer-word,.pointer-words-visual),.client-showcase .client-intro h2 em,.insights-preview .heading h2 :is(em,.pointer-word,.pointer-words-visual){color:var(--blue)!important}
+.work-preview .heading>p,.client-showcase .client-intro>p,.insights-preview .heading>p{color:var(--body)}
+:is(.work-preview,.client-showcase,.insights-preview) .eyebrow{color:var(--blue)}
+:is(.work-preview,.client-showcase,.insights-preview) .eyebrow::before{background:var(--red)}
+.work-preview .featured-project,.client-showcase .client-feature{background:#fff;border-color:var(--rule);box-shadow:0 18px 48px #0a153012}
+.work-preview .project-info h3,.client-showcase .client-feature-copy h3{color:var(--ink)}
+.work-preview .project-info p,.client-showcase .client-feature-copy>p{color:var(--body)}
+.work-preview .project-info>small,.work-preview .textlink,.client-showcase .client-feature-top,.client-showcase .client-feature-link a,.insights-preview .textlink{color:var(--blue)}
+.client-showcase .client-feature-tags span{color:#4a5772;border-color:#ccd5e4}
+.client-showcase .client-feature-link{border-color:var(--rule)}
+.client-showcase .client-feature-link small{color:#66728a}
+.client-showcase .client-feature-link strong{color:var(--ink)}
+.client-showcase .client-feature-link a span{border-color:#a7bfeb}
+.client-showcase .client-tab,.client-showcase .client-play{background:#fff;border-color:var(--rule);color:var(--ink)}
+.client-showcase .client-tab:hover,.client-showcase .client-tab.active{background:#edf4ff;border-color:var(--blue)}
+.client-showcase .client-tab small,.client-showcase .client-play span{color:#64708a}
+.client-showcase .client-tab-number,.client-showcase .client-tab-arrow{color:var(--blue)}
+.insights-preview .insight-cards>a{background:#fff;border:1px solid var(--rule);border-radius:12px;box-shadow:none}
+.insights-preview .insight-cards>a:hover{border-color:var(--red);box-shadow:0 12px 28px #0a153014}
+.insights-preview .insight-cards h3{color:var(--ink)}
+.insights-preview .insight-cards small,.insights-preview .insight-cards span{color:var(--blue)}
+@media(max-width:650px){.work-preview,.client-showcase,.insights-preview{padding-block:60px}}
+/* User-supplied client logos on white backgrounds. */
+.client-tab-logo.has-image:has(img[src$="kamal-woodcraft-logo.webp"]),.client-tab-logo.has-image:has(img[src$="evergreen-stock-logo.webp"]){background:#fff;border-color:#dce3ec;padding:4px}
+.client-feature-brand:has(img[src$="kamal-woodcraft-logo.webp"]),.client-feature-brand:has(img[src$="evergreen-stock-logo.webp"]){background:#fff;border-color:#e0e6ee}
+.client-tab-logo:has(img[src$="evergreen-stock-logo.webp"]){width:88px}
+.client-feature-brand:has(img[src$="evergreen-stock-logo.webp"]){width:130px;height:52px}
+.client-feature-brand img[src$="evergreen-stock-logo.webp"]{width:110px;height:38px}
+.portfolio-client-logo[src$="kamal-woodcraft-logo.webp"],.portfolio-client-logo[src$="evergreen-stock-logo.webp"]{background:#fff;border-color:#e0e6ee}
+.portfolio-client-logo[src$="evergreen-stock-logo.webp"]{width:125px;height:48px;padding:7px}
+@media(max-width:760px){.client-tab-logo:has(img[src$="evergreen-stock-logo.webp"]){width:75px}.client-feature-brand:has(img[src$="evergreen-stock-logo.webp"]){width:105px;height:46px}.client-feature-brand img[src$="evergreen-stock-logo.webp"]{width:92px;height:33px}}
+
+/* Pointer stars for the services background. */
+.service-hub>.service-pointer-star{position:absolute;z-index:2;display:block;width:var(--star-size);height:var(--star-size);pointer-events:none;background:#dff4ff;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);filter:drop-shadow(0 0 5px #6bbcff);animation:service-star-fade .8s ease-out forwards}
+@keyframes service-star-fade{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:.95;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--star-drift)),calc(-50% - 20px)) scale(.05)}}
+@media(prefers-reduced-motion:reduce){.service-pointer-star{display:none!important}}
+
+/* Small, one-time heading animation and service link feedback. */
+.service-hub-card>span:last-child{display:inline-block;align-self:flex-start;transition:color .25s ease,transform .25s ease}
+@media(hover:hover) and (pointer:fine){.service-hub-card:hover>span:last-child,.service-hub-card:focus-visible>span:last-child{color:#ff4b6a;transform:translateX(6px)}}
+.partnership-type,.partnership-drop{display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+  .client-intro h2.is-animated .partnership-type{animation:partnership-type-in 1.25s steps(21,end) both}
+  .client-intro h2.is-animated .partnership-drop{animation:partnership-drop-in .6s cubic-bezier(.2,.8,.25,1.2) both;animation-delay:1.2s}
+  .client-intro h2.is-animated .partnership-drop-two{animation-delay:1.35s}
+}
+@keyframes partnership-type-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes partnership-drop-in{0%{opacity:0;transform:translateY(-.55em) rotate(-8deg)}65%{opacity:1;transform:translateY(.06em) rotate(2deg)}100%{opacity:1;transform:translateY(0) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.service-hub-card>span:last-child{transition:none}}
+
+/* A clear starting point and direct contact options. */
+.hero-whatsapp{border:1px solid #4abf89;color:#e8fff3;background:#0f513c55}
+.hero-whatsapp:hover{background:#126844}
+.need-section{padding-block:70px 78px}
+.need-intro{max-width:720px;margin-bottom:30px}
+.need-intro h2{font:600 clamp(30px,3.4vw,46px)/1.12 "Space Grotesk",sans-serif;letter-spacing:-.045em;margin:17px 0}
+.need-intro p{color:#a6b0c3;font-size:14px;line-height:1.7}
+.need-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.need-choice{position:relative;display:flex;min-height:162px;flex-direction:column;align-items:flex-start;gap:10px;padding:20px;border:1px solid #6684b34d;border-radius:12px;background:linear-gradient(145deg,#15213a,#0b1426);transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.need-choice>span{color:#ff607d;font-size:10px;letter-spacing:.12em;font-weight:700}
+.need-choice strong{font:600 18px "Space Grotesk",sans-serif;color:#f5f7ff}
+.need-choice small{color:#b3bfd1;font-size:12px;line-height:1.5;padding-right:15px}
+.need-choice b{position:absolute;right:18px;bottom:16px;color:#80c6ff;font-size:18px}
+.need-choice:hover,.need-choice:focus-visible{transform:translateY(-3px);border-color:#4ea1ff;background:linear-gradient(145deg,#1b2e50,#0d182d)}
+.need-choice:focus-visible,.contact-direct a:focus-visible{outline:2px solid #8bdcff;outline-offset:3px}
+.contact-direct{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.contact-direct a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border:1px solid #7793bd66;border-radius:8px;color:#e8f2ff;font-size:12px;font-weight:700}
+.contact-direct a:first-child{border-color:#4abf89;background:#116044;color:#fff}
+.contact-direct a:hover{border-color:#83c9ff}
+.optional-label{color:#9caac0;font-size:10px;font-weight:400}
+.portfolio-card{scroll-margin-top:24px}
+.form-success{animation:enquiry-success .35s ease-out both}
+@keyframes enquiry-success{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.need-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.need-section{padding-block:55px}.need-grid{gap:10px}.need-choice{min-height:150px;padding:16px}.need-choice strong{font-size:16px}.need-choice small{font-size:11px}.hero-whatsapp{min-height:44px}}
+@media(max-width:360px){.need-grid{grid-template-columns:1fr}.need-choice{min-height:120px}}
+@media(prefers-reduced-motion:reduce){.need-choice,.form-success{transition:none;animation:none}.need-choice:hover{transform:none}}
+
+/* A dark, legible project panel within the light partnerships section. */
+.client-showcase .client-feature-copy{background:linear-gradient(145deg,#14233e,#0b1428);color:#f4f7ff}
+.client-showcase .client-feature-top{color:#93c5ff}
+.client-showcase .client-feature-copy h3{color:#f7f9ff}
+.client-showcase .client-feature-copy>p{color:#c2cde0}
+.client-showcase .client-feature-tags span{color:#d6e3f8;border-color:#85a6cf66;background:#ffffff08}
+.client-showcase .client-feature-link{border-color:#a4bbd83a}
+.client-showcase .client-feature-link small{color:#a7b7d0}
+.client-showcase .client-feature-link strong{color:#fff}
+.client-showcase .client-feature-link a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:7px 9px 7px 15px;border:1px solid #4e9dff;border-radius:9px;background:#1257d6;color:#fff;font-weight:700;transition:background .25s ease,transform .25s ease,box-shadow .25s ease}
+.client-showcase .client-feature-link a span{width:28px;height:28px;margin:0;border-color:#ffffff70;transition:transform .25s ease}
+.client-showcase .client-feature-link a:hover,.client-showcase .client-feature-link a:focus-visible{color:#fff;background:#0d6be9;box-shadow:0 6px 20px #0066ff50;transform:translateY(-2px)}
+.client-showcase .client-feature-link a:hover span,.client-showcase .client-feature-link a:focus-visible span{transform:translate(2px,-2px)}
+@media(max-width:360px){.client-showcase .client-feature-link{align-items:flex-start;gap:14px}.client-showcase .client-feature-link a{align-self:flex-start}}
+@media(prefers-reduced-motion:reduce){.client-showcase .client-feature-link a,.client-showcase .client-feature-link a span{transition:none}.client-showcase .client-feature-link a:hover,.client-showcase .client-feature-link a:focus-visible{transform:none}}
+
+/* Keep slides mounted so images and copy fade together without a flash. */
+.client-stage{display:grid;isolation:isolate}
+.client-showcase .client-stage>.client-slide{grid-area:1 / 1;min-width:0;opacity:0;visibility:hidden;pointer-events:none;animation:none;transition:opacity .8s ease,visibility 0s linear .8s}
+.client-showcase .client-stage>.client-slide.is-active{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .8s ease,visibility 0s;z-index:1}
+@media(prefers-reduced-motion:reduce){.client-showcase .client-stage>.client-slide,.client-showcase .client-stage>.client-slide.is-active{transition:none}}
+
+/* Project journey illustration in the about section. */
+.feature .approach-visual{display:grid;place-items:center;height:auto;min-height:360px;padding:28px;overflow:hidden;border:1px solid #759ac64a;border-radius:16px;background:radial-gradient(circle at 85% 10%,#1266d43b,transparent 43%),radial-gradient(circle at 15% 100%,#d4265240,transparent 45%),#0a152b}
+.approach-panel{position:relative;z-index:1;width:min(100%,380px);padding:22px;border:1px solid #a4bad74a;border-radius:14px;background:#101d33ed;box-shadow:0 20px 44px #02081750}
+.approach-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px;color:#a9c6ef;font:700 10px "Space Grotesk",sans-serif;letter-spacing:.13em}
+.approach-panel-head i{color:#ff647f;font-size:18px;font-style:normal}
+.approach-step{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid #a0b7d32b}
+.approach-step>span{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:#1266d42b;color:#94c8ff;font:700 11px "Space Grotesk",sans-serif}
+.approach-step:nth-child(3)>span{background:#dc143c27;color:#ff9cad}
+.approach-step div{min-width:0}.approach-step b,.approach-step small{display:block}
+.approach-step b{color:#f5f8ff;font:600 14px "Space Grotesk",sans-serif}
+.visual.approach-visual .approach-step small{position:static;margin-top:4px;color:#b4c2d6;font:400 11px/1.4 "Manrope",sans-serif;letter-spacing:0;text-shadow:none}
+@media(max-width:650px){.feature .approach-visual{min-height:0;padding:20px}.approach-panel{padding:18px}.approach-step{padding:11px 0}}
+
+/* Clear, tactile links for services and project exploration. */
+.cards .card>a,.service-hub-card>span:last-child,.portfolio-visit,.related-grid>a>span,.work-preview .work-link>a,.work-preview .featured-project .project-info .textlink,.insights-preview .work-link>a{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;min-height:44px;padding:10px 15px;border:1px solid #428cff80;border-radius:8px;background:#1257d6;color:#fff;font:700 12px/1.3 "Manrope",sans-serif;letter-spacing:.01em;box-shadow:0 6px 16px #071b3a38;transition:background .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease}
+.cards .card>a{margin-top:auto;padding:10px 15px}
+.service-hub-card>span:last-child{margin-top:auto;color:#fff}
+.related-grid>a>span{margin-left:auto;white-space:nowrap}
+.work-preview .work-link>a,.insights-preview .work-link>a{color:#fff}
+.work-preview .featured-project .project-info .textlink{color:#fff}
+:is(.cards .card>a,.service-hub-card,.portfolio-visit,.related-grid>a,.work-preview .work-link>a,.work-preview .featured-project,.insights-preview .work-link>a):hover :is(.project-info .textlink,span:last-child){transition:background .22s ease,transform .22s ease}
+.cards .card>a:hover,.cards .card>a:focus-visible,.service-hub-card:hover>span:last-child,.service-hub-card:focus-visible>span:last-child,.portfolio-visit:hover,.portfolio-visit:focus-visible,.related-grid>a:hover>span,.related-grid>a:focus-visible>span,.work-preview .work-link>a:hover,.work-preview .work-link>a:focus-visible,.work-preview .featured-project:hover .project-info .textlink,.work-preview .featured-project:focus-visible .project-info .textlink,.insights-preview .work-link>a:hover,.insights-preview .work-link>a:focus-visible{background:#0874eb;border-color:#78bdff;color:#fff;transform:translateY(-2px);box-shadow:0 8px 22px #0066ff50}
+.cards .card>a:focus-visible,.service-hub-card:focus-visible,.portfolio-visit:focus-visible,.related-grid>a:focus-visible,.work-preview .work-link>a:focus-visible,.work-preview .featured-project:focus-visible,.insights-preview .work-link>a:focus-visible{outline:2px solid #65caff;outline-offset:3px}
+@media(max-width:650px){.cards .card>a,.service-hub-card>span:last-child,.portfolio-visit,.related-grid>a>span,.work-preview .work-link>a,.work-preview .featured-project .project-info .textlink,.insights-preview .work-link>a{min-height:44px;font-size:12px}.related-grid>a{gap:12px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.cards .card>a,.service-hub-card>span:last-child,.portfolio-visit,.related-grid>a>span,.work-preview .work-link>a,.work-preview .featured-project .project-info .textlink,.insights-preview .work-link>a{transition:none}.cards .card>a:hover,.service-hub-card:hover>span:last-child,.portfolio-visit:hover,.related-grid>a:hover>span,.work-preview .work-link>a:hover,.work-preview .featured-project:hover .project-info .textlink,.insights-preview .work-link>a:hover{transform:none}}
+
+/* Industry descriptions reveal on hover, focus or tap. */
+.industries{gap:0 26px;align-items:start}
+.industries>.industry-item:nth-child(n){display:block;min-width:0;margin:0;padding:0;border-bottom:1px solid #a6b7d32d}
+.industry-item>button{display:flex;align-items:center;gap:20px;width:100%;min-height:68px;padding:18px 8px;border:0;background:transparent;color:#f5f7ff;text-align:left;cursor:pointer}
+.industry-item>button small{flex:none;color:#ff758d;font-size:11px}
+.industry-item>button b{flex:1;font:600 15px "Space Grotesk",sans-serif}
+.industry-item>button span{color:#a9cfff;font-size:18px;transition:transform .25s ease,color .25s ease}
+.industry-item.is-open>button span{color:#ff758d;transform:rotate(45deg)}
+.industry-item>button:focus-visible{outline:2px solid #65caff;outline-offset:-2px;border-radius:7px}
+.industry-description{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s ease,opacity .25s ease,padding .3s ease;padding:0 8px}
+.industry-description>p{min-height:0;overflow:hidden;margin:0;padding:0 15px;border-radius:8px;background:#fff;color:#1a2941;font:400 12px/1.65 "Manrope",sans-serif;transition:padding .3s ease}
+.industry-item.is-open .industry-description{grid-template-rows:1fr;opacity:1;padding:0 8px 15px}
+.industry-item.is-open .industry-description>p{padding:12px 15px}
+@media(max-width:650px){.industries{grid-template-columns:1fr}.industry-item>button{min-height:58px;padding-block:14px}.industry-item>button b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.industry-description,.industry-description>p,.industry-item>button span{transition:none}}
+
+/* Give the expanded industry descriptions more breathing room. */
+.industry-description>p{font-size:13px;line-height:1.75}
+.industry-item.is-open .industry-description>p{padding:18px 20px}
+@media(max-width:650px){.industry-description>p{font-size:12px;line-height:1.75}.industry-item.is-open .industry-description>p{padding:16px 18px}}
+
+/* Reserve the description area so revealing text never shifts the layout. */
+.industries{align-items:stretch}
+.industry-description,.industry-item.is-open .industry-description{display:block;padding:0 8px 15px;opacity:0;visibility:hidden;transform:translateY(-5px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
+.industry-description>p,.industry-item.is-open .industry-description>p{overflow:visible;padding:18px 20px;transition:none}
+.industry-item.is-open .industry-description{opacity:1;visibility:visible;transform:translateY(0);transition:opacity .25s ease,transform .25s ease,visibility 0s}
+@media(max-width:650px){.industry-description>p,.industry-item.is-open .industry-description>p{padding:16px 18px}}
+@media(prefers-reduced-motion:reduce){.industry-description,.industry-item.is-open .industry-description{transition:none;transform:none}}
+
+/* Keep rows close together and reserve one shared space below them. */
+.industries{min-height:var(--industry-reserved-height,0px);align-content:start}
+.industry-description,.industry-item.is-open .industry-description{display:grid;grid-template-rows:0fr;padding:0 8px;opacity:0;visibility:visible;transform:none;transition:grid-template-rows .3s ease,opacity .25s ease,padding .3s ease}
+.industry-description>p,.industry-item.is-open .industry-description>p{min-height:0;overflow:hidden;padding:0 20px;transition:padding .3s ease}
+.industry-item.is-open .industry-description{grid-template-rows:1fr;padding:0 8px 15px;opacity:1}
+.industry-item.is-open .industry-description>p{padding:18px 20px}
+@media(max-width:650px){.industry-description>p,.industry-item.is-open .industry-description>p{padding:0 18px}.industry-item.is-open .industry-description>p{padding:16px 18px}}
+@media(prefers-reduced-motion:reduce){.industry-description,.industry-item.is-open .industry-description,.industry-description>p,.industry-item.is-open .industry-description>p{transition:none}}
+
+/* Star field and pointer trail in the homepage services section. */
+.home-services{position:relative;isolation:isolate}
+.home-services>.heading,.home-services>.cards{position:relative;z-index:1}
+.home-services>.service-pointer-star{position:absolute;z-index:2;display:block;width:var(--star-size);height:var(--star-size);pointer-events:none;background:#dff4ff;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);filter:drop-shadow(0 0 5px #6bbcff);animation:service-star-fade .8s ease-out forwards}
+@media(prefers-reduced-motion:reduce){.home-services>.service-pointer-star{display:none}}
+
+/* Colorful stars in both Services sections. */
+.home-services>.service-pointer-star,.service-hub>.service-pointer-star{background:var(--star-color,#4c97ff);filter:drop-shadow(0 0 5px var(--star-color,#4c97ff))}
+
+/* Frame client screenshots without cropping and keep logos with the copy. */
+.client-showcase .client-feature{background:#0b1428;border-color:#cdd7e6;box-shadow:0 18px 46px #0b1c331c}
+.client-showcase .client-feature-image{background:#e9eef6;overflow:hidden}
+.client-showcase .client-feature-image:after{display:none}
+.client-showcase .client-feature-image>img{inset:16px;width:calc(100% - 32px);height:calc(100% - 32px);object-fit:contain;object-position:center;border-radius:6px;filter:none}
+.client-showcase .client-image-label{display:none}
+.client-feature-top{align-items:center}
+.client-feature-identity{display:flex;align-items:center;gap:12px;min-width:0}
+.client-feature-identity>span:last-child{line-height:1.5}
+.client-feature-identity .client-feature-brand,.client-feature-identity .client-feature-brand:has(img[src$="evergreen-stock-logo.webp"]){position:static;flex:none;width:48px;height:48px;min-width:48px;min-height:48px;padding:5px;background:#fff;border:1px solid #e0e6ee;box-shadow:none}
+.client-feature-identity .client-feature-brand img,.client-feature-identity .client-feature-brand img[src$="evergreen-stock-logo.webp"]{position:static;width:100%;height:100%;object-fit:contain}
+.client-feature-identity .client-feature-brand:has(img[src$="evergreen-stock-logo.webp"]){width:92px}
+@media(max-width:760px){.client-showcase .client-feature-image>img{inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)}.client-feature-identity .client-feature-brand,.client-feature-identity .client-feature-brand:has(img[src$="evergreen-stock-logo.webp"]){height:42px;min-height:42px}.client-feature-identity .client-feature-brand:has(img[src$="evergreen-stock-logo.webp"]){width:82px}}
+
+/* Show the supplied Pilot dashboard in a clean, uncropped frame. */
+.project-art.pilot-screenshot{padding:18px;background:#e8eef7}
+.project-art.pilot-screenshot:before{display:none}
+.project-art.pilot-screenshot img{display:block;width:100%;height:auto;max-height:270px;object-fit:contain;border-radius:7px;box-shadow:0 10px 28px #15233b26}
+.portfolio-photo[src$="pilot-pos-dashboard.webp"]{object-fit:contain;background:#e8eef7}
+@media(max-width:650px){.project-art.pilot-screenshot{height:auto;min-height:0;padding:12px}.project-art.pilot-screenshot img{max-height:none}}
+
+/* Give inner pages the same touch-friendly navigation on phones and narrow tablets. */
+@media(max-width:760px){.header .toggle{display:block;min-width:44px;min-height:44px;cursor:pointer}.header .nav.page-nav{display:none;position:absolute;top:calc(100% - 1px);left:-12px;right:-12px;z-index:20;flex-direction:column;align-items:stretch;gap:8px;padding:14px;border:1px solid var(--line);border-radius:0 0 12px 12px;background:#0b1222;box-shadow:0 18px 38px #02081770}.header .nav.page-nav.open{display:flex}.header .nav.page-nav>a{min-height:44px;display:flex;align-items:center;padding:10px 12px}.header .nav.page-nav .navcta{justify-content:center}.header .nav.page-nav .products-trigger{min-height:44px}}@media(max-width:760px){.header .nav:not(.page-nav){display:none;position:absolute;top:calc(100% - 1px);left:-12px;right:-12px;z-index:20;flex-direction:column;align-items:stretch;gap:8px;padding:14px;border:1px solid var(--line);border-radius:0 0 12px 12px;background:#0b1222;box-shadow:0 18px 38px #02081770}.header .nav:not(.page-nav).open{display:flex}.header .nav:not(.page-nav)>a{min-height:44px;display:flex;align-items:center;padding:10px 12px}.header .nav:not(.page-nav) .navcta{justify-content:center}.header .nav:not(.page-nav) .products-trigger{min-height:44px;text-align:left}}

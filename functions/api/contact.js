@@ -22,16 +22,21 @@ export async function onRequestPost({ request, env }) {
   if (String(data.website || "").trim()) return json({ success: true });
   const name = String(data.name || "").trim();
   const email = String(data.email || "").trim();
-  const service = String(data.service || "").trim();
+  const phone = String(data.phone || "").trim();
+  const contactMethod = String(data.contactMethod || "email").trim();
+  const service = String(data.service || "").trim() || "Not specified";
   const details = String(data.details || "").trim();
 
-  if (!name || name.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 160 ||
-      !service || service.length > 120 || details.length < 10 || details.length > 4000) {
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 160;
+  const validPhone = /^[+\d][\d\s().-]{6,29}$/.test(phone) && (phone.match(/\d/g) || []).length >= 7;
+  if (!name || name.length > 100 || !["email", "phone"].includes(contactMethod) ||
+      (contactMethod === "email" && !validEmail) || (contactMethod === "phone" && !validPhone) ||
+      service.length > 120 || details.length < 10 || details.length > 4000) {
     return json({ error: "Please check the required fields and try again." }, 400);
   }
 
   const rows = [
-    ["Name", name], ["Email", email], ["Requested service", service],
+    ["Name", name], ["Preferred contact", contactMethod === "phone" ? "Phone or WhatsApp" : "Email"], ["Contact", contactMethod === "phone" ? phone : email], ["Requested service", service],
     ["Project details", details]
   ];
   const html = `<div style="font-family:Arial,sans-serif;color:#172033;line-height:1.6;max-width:680px">
@@ -49,7 +54,7 @@ export async function onRequestPost({ request, env }) {
     body: JSON.stringify({
       from: env.RESEND_FROM || "Koshiva Website <website@koshivasolutions.com>",
       to: [RECIPIENT],
-      reply_to: email,
+      ...(contactMethod === "email" ? { reply_to: email } : {}),
       subject: `New project enquiry from ${name}`,
       html,
       text
