@@ -242,5 +242,13 @@ export function Products() {
     if (open && !node.open) node.showModal();
     if (!open && node.open) node.close();
   }, [open]);
-  return <><button className="products-trigger" ref={trigger} onClick={() => setOpen(true)}>Products <span>↗</span></button><dialog className="products-dialog" ref={dialog} onClose={() => { setOpen(false); trigger.current?.focus(); }} onClick={e => { if (e.target === e.currentTarget) setOpen(false); }} aria-labelledby="products-title"><div className="products-head"><div><div className="eyebrow">BUILT BY KOSHIVA</div><h2 id="products-title">Ideas in <em>motion.</em></h2><p>Meet the products we’re building for a smarter way to work.</p></div><button className="products-close" aria-label="Close products" onClick={() => setOpen(false)}>✕</button></div><div className="products-grid">{products.map(p => <article className="product-card" key={p.name}><div className="product-top"><span>{p.label}</span><span>{p.number} / 02</span></div><div className="product-icon" aria-hidden="true">{p.icon}</div><h3>{p.name}</h3><p>{p.desc}</p><a href={'/#contact'} onClick={() => setOpen(false)}>Ask about {p.name} ↗</a></article>)}</div></dialog></>;
+  function openProducts() {
+    const bounds = trigger.current?.getBoundingClientRect();
+    if (bounds && dialog.current) {
+      dialog.current.style.setProperty('--products-origin-x', `${bounds.left + bounds.width / 2 - window.innerWidth / 2}px`);
+      dialog.current.style.setProperty('--products-origin-y', `${bounds.bottom + 14 - window.innerHeight / 2}px`);
+    }
+    setOpen(true);
+  }
+  return <><button className="products-trigger" ref={trigger} onClick={openProducts}>Products <span>↗</span></button><dialog className="products-dialog" ref={dialog} onClose={() => { setOpen(false); trigger.current?.focus(); }} onClick={e => { if (e.target === e.currentTarget) setOpen(false); }} aria-labelledby="products-title"><div className="products-head"><div><div className="eyebrow">BUILT BY KOSHIVA</div><h2 id="products-title">Ideas in <em>motion.</em></h2><p>Meet the products we’re building for a smarter way to work.</p></div><button className="products-close" aria-label="Close products" onClick={() => setOpen(false)}>✕</button></div><div className="products-grid">{products.map(p => <article className="product-card" key={p.name}><div className="product-top"><span>{p.label}</span><span>{p.number} / 02</span></div><div className="product-icon" aria-hidden="true">{p.icon}</div><h3>{p.name}</h3><p>{p.desc}</p><a href={'/#contact'} onClick={() => setOpen(false)}>Ask about {p.name} ↗</a></article>)}</div></dialog></>;
 }
