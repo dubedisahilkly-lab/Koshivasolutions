@@ -23,6 +23,48 @@ export function Motion() {
   }, []);
   return null;
 }
+export function PointerPaint() {
+  const layer = useRef(null);
+  useEffect(() => {
+    const node = layer.current;
+    if (!node || !window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
+    const selector = '.hero .art, .visual, .service-photo, .portfolio-art, .client-feature-image, .process-editorial, .article-figure, .product-icon, .portfolio-card, .service-hub-card, .product-card, .client-story, .insight-cards > a';
+    let frame = 0;
+    let latestEvent;
+    const move = event => {
+      if (event.pointerType === 'touch') return;
+      latestEvent = event;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const target = latestEvent.target instanceof Element ? latestEvent.target.closest(selector) : null;
+        if (!target) { node.classList.remove('is-visible'); return; }
+        const bounds = target.getBoundingClientRect();
+        node.style.left = `${bounds.left}px`;
+        node.style.top = `${bounds.top}px`;
+        node.style.width = `${bounds.width}px`;
+        node.style.height = `${bounds.height}px`;
+        node.style.borderRadius = getComputedStyle(target).borderRadius;
+        node.style.setProperty('--paint-x', `${latestEvent.clientX - bounds.left}px`);
+        node.style.setProperty('--paint-y', `${latestEvent.clientY - bounds.top}px`);
+        node.classList.add('is-visible');
+      });
+    };
+    const leave = () => node.classList.remove('is-visible');
+    document.addEventListener('pointermove', move, { passive: true });
+    document.addEventListener('pointerleave', leave);
+    document.addEventListener('scroll', leave, { capture: true, passive: true });
+    window.addEventListener('resize', leave, { passive: true });
+    return () => {
+      document.removeEventListener('pointermove', move);
+      document.removeEventListener('pointerleave', leave);
+      document.removeEventListener('scroll', leave, true);
+      window.removeEventListener('resize', leave);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+  return <div className="cursor-paint" ref={layer} aria-hidden="true"/>;
+}
 export function PointerWords({ children }) {
   const words = children.split(/(\s+)/);
   function move(event) {

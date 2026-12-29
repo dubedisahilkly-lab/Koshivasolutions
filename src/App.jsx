@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { servicesData, serviceLinks, serviceVisuals } from './services.js';
-import { Motion, Products, PointerWords } from './Experience.jsx';
+import { Motion, Products, PointerWords, PointerPaint } from './Experience.jsx';
 import { ClientShowcase, ContactLinks, QuickContact, FooterMap } from './ClientShowcase.jsx';
 
 const services = [
@@ -281,4 +281,4 @@ function ServicePage({service}){
   </main><PageFooter/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}} /></>;
 }
 
-export default function App() { return <><Motion/><Site/><QuickContact/></>; }
+export default function App() { return <><Motion/><Site/><QuickContact/><PointerPaint/></>; }
