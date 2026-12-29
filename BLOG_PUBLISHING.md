@@ -24,3 +24,5 @@ Example JSON body (image fields are optional):
 ```
 
 `title`, `category`, `excerpt`, and `content` are required. The body supports paragraphs, `##`/`###` headings, ordered and unordered lists, blockquotes, **bold**, *italic*, inline code, and HTTPS/HTTP links. Raw HTML is rendered as text. Image URLs must be HTTPS and include descriptive `imageAlt`; `imageCaption` is optional and shown as a figure caption. Host images in a public HTTPS image service (for example, upload them from n8n to your own object storage first) and pass the resulting URL. Direct binary image uploads are not included. `publishedAt` is optional and defaults to the current time; slugs use lowercase letters, numbers, and hyphens. The public GET endpoint returns up to 100 published articles. Changes to article content do not require a website rebuild. Protect and rotate the token if exposed. This endpoint does not provide deletion, editorial review, or draft management.
+
+For a beginner-friendly walkthrough of the n8n Webhook → HTTP Request workflow, testing, and going live, see [`N8N_BLOG_WORKFLOW_GUIDE.md`](N8N_BLOG_WORKFLOW_GUIDE.md).
