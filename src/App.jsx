@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { servicesData, serviceLinks, serviceVisuals } from './services.js';
-import { Motion, Products, PointerWords, PointerPaint, HeroGlobe } from './Experience.jsx';
+import { Motion, Products, PointerWords, PointerPaint, HeroGlobe, ServiceParticles } from './Experience.jsx';
 import { ClientShowcase, ContactLinks, QuickContact, FooterMap } from './ClientShowcase.jsx';
 
 const services = [
@@ -13,7 +13,10 @@ const services = [
   ['◈', 'Mobile App Development', 'Intuitive mobile experiences for your customers, teams and business operations.'],
   ['⌁', 'Data Engineering & ETL', 'Build reliable data pipelines that bring fragmented business data together.'],
   ['▤', 'Data Analytics & Visualisation', 'Turn complex information into clear dashboards, insights and better decisions.'],
-  ['＋', 'HRMS & Business Systems', 'Streamline people operations and everyday processes with connected systems.']
+  ['＋', 'HRMS & Business Systems', 'Streamline people operations and everyday processes with connected systems.'],
+  ['⌘', 'Technology Consulting', 'Get a practical technology roadmap for your goals, systems and next steps.'],
+  ['↗', 'Business Consulting', 'Map business processes and prioritise useful improvements across your operations.'],
+  ['◈', 'Cybersecurity & Digital Trust', 'Strengthen security awareness, access practices and digital readiness.']
 ];
 
 const steps = [
@@ -155,7 +158,7 @@ function Site() {
       </div></section>
     </main>
 
-    <footer><div className="wrap footer-grid"><div className="footer-brand"><a className="brand" href="/"><span className="mark">KS</span><span>KOSHIVA<small>SOLUTIONS</small></span></a><p>Technology that moves<br/>your business forward.</p><span className="footer-note">Thoughtful technology. Practical impact.</span></div><div className="footer-col"><b>Explore</b><a href="/services">Services</a><a href="/portfolio">Portfolio</a><a href="/blog">Blogs</a><a href="/#about">About Koshiva</a></div><div className="footer-col"><b>What we do</b><div className="footer-services-links"><a href="/services">All services</a><a href="/services/web-development">Web development</a><a href="/services/ai-automation">AI automation</a><a href="/services/seo-digital-marketing">SEO & digital marketing</a><a href="/services/custom-saas-software">Custom software & SaaS</a><a href="/services/mobile-app-development">Mobile apps</a><a href="/services/data-engineering-etl">Data engineering</a><a href="/services/data-analytics-visualisation">Data analytics</a><a href="/services/lead-generation">Lead generation</a><a href="/services/ai-video-marketing">AI video marketing</a><a href="/services/hrms-business-systems">HRMS & business systems</a></div></div><div className="footer-col footer-contact"><b>Start a conversation</b><a href="mailto:koshivasolutions@gmail.com">koshivasolutions@gmail.com ↗</a><a href="tel:+919875631675" aria-label="Call Koshiva Solutions at +91 98756 31675">+91 98756 31675 ↗</a><a href="/#contact">Request a project consultation</a><span>Kalyani, West Bengal, India</span><span>Working with businesses worldwide</span><ContactLinks compact/></div></div><FooterMap/><div className="wrap footbottom"><span>© {new Date().getFullYear()} Koshiva Solutions. All rights reserved.</span><span>Privacy-minded. Business-focused. Built for what comes next.</span></div></footer>
+    <footer><div className="wrap footer-grid"><div className="footer-brand"><a className="brand" href="/"><span className="mark">KS</span><span>KOSHIVA<small>SOLUTIONS</small></span></a><p>Technology that moves<br/>your business forward.</p><span className="footer-note">Thoughtful technology. Practical impact.</span></div><div className="footer-col"><b>Explore</b><a href="/services">Services</a><a href="/portfolio">Portfolio</a><a href="/blog">Blogs</a><a href="/#about">About Koshiva</a></div><div className="footer-col"><b>What we do</b><div className="footer-services-links"><a href="/services">All services</a><a href="/services/web-development">Web development</a><a href="/services/ai-automation">AI automation</a><a href="/services/seo-digital-marketing">SEO & digital marketing</a><a href="/services/custom-saas-software">Custom software & SaaS</a><a href="/services/mobile-app-development">Mobile apps</a><a href="/services/data-engineering-etl">Data engineering</a><a href="/services/data-analytics-visualisation">Data analytics</a><a href="/services/lead-generation">Lead generation</a><a href="/services/ai-video-marketing">AI video marketing</a><a href="/services/hrms-business-systems">HRMS & business systems</a><a href="/services/technology-consulting">Technology consulting</a><a href="/services/business-consulting">Business consulting</a><a href="/services/cybersecurity-digital-trust">Cybersecurity & digital trust</a></div></div><div className="footer-col footer-contact"><b>Start a conversation</b><a href="mailto:koshivasolutions@gmail.com">koshivasolutions@gmail.com ↗</a><a href="tel:+919875631675" aria-label="Call Koshiva Solutions at +91 98756 31675">+91 98756 31675 ↗</a><a href="/#contact">Request a project consultation</a><span>Kalyani, West Bengal, India</span><span>Working with businesses worldwide</span><ContactLinks compact/></div></div><FooterMap/><div className="wrap footbottom"><span>© {new Date().getFullYear()} Koshiva Solutions. All rights reserved.</span><span>Privacy-minded. Business-focused. Built for what comes next.</span></div></footer>
   </>;
 }
 
@@ -231,9 +234,10 @@ function BlogPage(){
 
 function ServiceHubPage(){
   return <><PageHeader/><main className="inner-page wrap service-hub">
+    <ServiceParticles/>
     <div className="eyebrow">KOSHIVA SOLUTIONS · OUR SERVICES</div>
-    <h1>Technology services for <em>your next stage of growth.</em></h1>
-    <p className="page-lead">Explore practical digital services for websites, automation, software, data and customer acquisition. Each engagement starts with your goals and the problem you need to solve.</p>
+    <h1>Technology and business services for <em>your next stage of growth.</em></h1>
+    <p className="page-lead">Explore practical services for websites, automation, software, data, security readiness and business improvement. Each engagement starts with your goals and the problem you need to solve.</p>
     <div className="service-hub-grid">{servicesData.map((service,index)=><a className="service-hub-card" href={'/services/'+service.slug} key={service.slug}><small>{String(index+1).padStart(2,'0')} · {service.category.toUpperCase()}</small><h2>{service.title}</h2><p>{service.intro}</p><span>Explore service ↗</span></a>)}</div>
     <section className="service-cta"><div><div className="eyebrow">NOT SURE WHERE TO START?</div><h2>Let's find the right <em><PointerWords>next step.</PointerWords></em></h2><p>Tell us what you want to improve. We can help you identify a practical starting point.</p></div><a className="btn primary" href="/#contact">Discuss your project ↗</a></section>
   </main><PageFooter/></>;

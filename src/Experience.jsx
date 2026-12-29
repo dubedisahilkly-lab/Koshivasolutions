@@ -102,6 +102,124 @@ export function HeroGlobe() {
     <div className="earth-readout" aria-hidden="true"><i/> ORBITAL SYSTEMS <span>ACTIVE</span></div>
   </div>;
 }
+export function ServiceParticles() {
+  const canvasRef = useRef(null);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const page = canvas?.parentElement;
+    const context = canvas?.getContext('2d', { alpha: true });
+    if (!canvas || !page || !context) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pointer = { x: -1000, y: -1000, active: false };
+    let particles = [];
+    let width = 0;
+    let height = 0;
+    let ratio = 1;
+    let frame = 0;
+    let lastFrame = 0;
+    let visible = true;
+
+    const resize = () => {
+      const bounds = page.getBoundingClientRect();
+      width = Math.max(1, bounds.width);
+      height = Math.max(1, bounds.height);
+      ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const count = Math.max(24, Math.min(54, Math.round(width * height / 42000)));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: .55 + Math.random() * .85,
+        phase: Math.random() * Math.PI * 2,
+        speed: .35 + Math.random() * .65,
+        vx: (Math.random() - .5) * .12,
+        vy: (Math.random() - .5) * .12,
+        hue: Math.random() > .58 ? 196 : 260
+      }));
+      paint(performance.now(), false);
+    };
+    const paint = (now, advance) => {
+      context.clearRect(0, 0, width, height);
+      if (pointer.active) {
+        const glow = context.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 150);
+        glow.addColorStop(0, 'rgba(116, 160, 255, .075)');
+        glow.addColorStop(1, 'rgba(116, 160, 255, 0)');
+        context.fillStyle = glow;
+        context.fillRect(pointer.x - 150, pointer.y - 150, 300, 300);
+      }
+      particles.forEach(star => {
+        if (advance) {
+          star.x += star.vx;
+          star.y += star.vy;
+          if (star.x < 0) star.x = width;
+          if (star.x > width) star.x = 0;
+          if (star.y < 0) star.y = height;
+          if (star.y > height) star.y = 0;
+        }
+        const pulse = reduced ? .42 : .26 + (Math.sin(now * .001 * star.speed + star.phase) + 1) * .19;
+        const distance = pointer.active ? Math.hypot(star.x - pointer.x, star.y - pointer.y) : Infinity;
+        const near = distance < 130 ? (1 - distance / 130) * .45 : 0;
+        const alpha = Math.min(.82, pulse + near);
+        const radius = star.radius + near * 1.3;
+        context.beginPath();
+        context.arc(star.x, star.y, radius, 0, Math.PI * 2);
+        context.fillStyle = `hsla(${star.hue}, 88%, ${near ? 82 : 76}%, ${alpha})`;
+        context.shadowColor = `hsla(${star.hue}, 92%, 72%, ${alpha})`;
+        context.shadowBlur = near ? 10 : 3;
+        context.fill();
+      });
+      context.shadowBlur = 0;
+    };
+    const tick = now => {
+      frame = 0;
+      if (!visible || document.hidden || reduced) return;
+      if (now - lastFrame >= 48) {
+        paint(now, true);
+        lastFrame = now;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    const start = () => {
+      if (visible && !document.hidden && !reduced && !frame) frame = requestAnimationFrame(tick);
+    };
+    const onPointerMove = event => {
+      const bounds = page.getBoundingClientRect();
+      pointer.x = event.clientX - bounds.left;
+      pointer.y = event.clientY - bounds.top;
+      pointer.active = pointer.x >= 0 && pointer.y >= 0 && pointer.x <= width && pointer.y <= height;
+      if (reduced) paint(performance.now(), false);
+    };
+    const onPointerLeave = () => { pointer.active = false; if (reduced) paint(performance.now(), false); };
+    const onVisibility = () => {
+      if (document.hidden && frame) { cancelAnimationFrame(frame); frame = 0; }
+      else start();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) start();
+      else if (frame) { cancelAnimationFrame(frame); frame = 0; }
+    }, { threshold: 0 });
+    const resizeObserver = new ResizeObserver(resize);
+    observer.observe(page);
+    resizeObserver.observe(page);
+    page.addEventListener('pointermove', onPointerMove, { passive: true });
+    page.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    document.addEventListener('visibilitychange', onVisibility);
+    resize();
+    start();
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      observer.disconnect();
+      resizeObserver.disconnect();
+      page.removeEventListener('pointermove', onPointerMove);
+      page.removeEventListener('pointerleave', onPointerLeave);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
+  return <canvas className="service-particle-field" ref={canvasRef} aria-hidden="true"/>;
+}
 export function PointerWords({ children }) {
   const words = children.split(/(\s+)/);
   function move(event) {

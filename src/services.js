@@ -188,6 +188,63 @@ export const servicesData = [
       ["Do you provide payroll or legal compliance certification?","We do not present software development as legal, tax or statutory certification. Payroll and compliance requirements should be validated with qualified professionals before implementation."]
     ],
     related:["custom-saas-software","ai-automation","data-analytics-visualisation"]
+  },
+  {
+    slug:"technology-consulting", title:"Technology Consulting", category:"Technology strategy & planning",
+    metaTitle:"Technology Consulting & Digital Roadmaps | Koshiva Solutions",
+    metaDescription:"Get practical technology guidance, architecture reviews and digital roadmaps aligned with your business goals from Koshiva Solutions.",
+    h1:"Make confident technology decisions for what comes next.",
+    intro:"Turn technology questions into a practical plan with independent guidance on tools, architecture, integrations and the next steps for your business.",
+    overview:"Technology choices affect cost, operations and the ability to grow. We help teams clarify requirements, review their current setup and compare sensible options before they commit to a direction or a build.",
+    audience:"Business owners and teams evaluating a new platform, replacing disconnected tools, planning a digital product or seeking a clearer technology roadmap.",
+    capabilities:["Technology and workflow discovery","Software and platform fit assessment","Solution architecture and integration planning","Digital product and MVP roadmaps","Technical risk and dependency review","Implementation priorities and project briefs"],
+    outcomes:["A clearer view of current technology needs","Options compared against business requirements","A phased and prioritised roadmap","Better prepared decisions before implementation"],
+    process:["Understand business goals, users and current systems.","Document requirements, constraints and dependencies.","Compare suitable approaches and outline trade-offs.","Agree a roadmap, priorities and next steps."],
+    faqs:[
+      ["Can you advise before we choose a software vendor?","Yes. We can help define requirements and review how proposed tools fit your workflows, integrations and budget before you make a decision."],
+      ["Do you only recommend technologies you build with?","Recommendations should follow the requirements. We explain the trade-offs and can help you assess suitable options for your situation."],
+      ["Can you review an existing system or architecture?","Yes. A review can document components, integrations, risks and practical improvement options based on the access and information available."],
+      ["Does consulting include implementation?","Consulting can stand alone or lead into a separately scoped design, development or integration project." ]
+    ],
+    related:["custom-saas-software","ai-automation","data-engineering-etl"]
+  },
+  {
+    slug:"business-consulting", title:"Business Consulting", category:"Business operations & transformation",
+    metaTitle:"Business Process & Digital Transformation Consulting | Koshiva Solutions",
+    metaDescription:"Clarify business processes, identify improvement opportunities and plan practical digital transformation with Koshiva Solutions.",
+    h1:"Improve the way work moves through your business.",
+    intro:"Map everyday operations, find avoidable friction and shape a practical improvement plan across people, processes and digital tools.",
+    overview:"Growth can expose process gaps: repeated work, unclear hand-offs, scattered information or inconsistent follow-up. We help make the current way of working visible, prioritise opportunities and connect business improvements to suitable digital changes.",
+    audience:"Small and growing businesses seeking better operational clarity, more consistent customer journeys or a grounded plan for digital transformation.",
+    capabilities:["Business process and customer journey mapping","Operational bottleneck and hand-off review","Digital transformation opportunity planning","Workflow and service improvement recommendations","KPI and measurement planning","Implementation roadmap and stakeholder alignment"],
+    outcomes:["A shared view of how work happens today","Improvement priorities linked to business goals","Clearer ownership and process hand-offs","A realistic roadmap for change"],
+    process:["Learn about objectives, customers and the current operation.","Map key workflows and identify friction points.","Prioritise changes by value, effort and dependencies.","Create an implementation plan with clear measures."],
+    faqs:[
+      ["Do you work with businesses that are not technology companies?","Yes. The focus is on business operations and customer needs; technology is considered when it supports a practical improvement."],
+      ["Will you recommend a specific software product?","We start with the process and requirements. If software could help, we outline the capabilities needed and discuss suitable options."],
+      ["Can you help us document our current workflows?","Yes. Process maps, roles, hand-offs and recurring pain points can be captured as part of discovery."],
+      ["Can consulting lead to implementation support?","Yes. Once priorities are agreed, related website, automation, software or analytics work can be scoped separately." ]
+    ],
+    related:["technology-consulting","ai-automation","hrms-business-systems"]
+  },
+  {
+    slug:"cybersecurity-digital-trust", title:"Cybersecurity & Digital Trust", category:"Security readiness & resilience",
+    metaTitle:"Cybersecurity Readiness & Digital Trust Services | Koshiva Solutions",
+    metaDescription:"Improve cybersecurity awareness, access practices and digital readiness with practical guidance from Koshiva Solutions.",
+    h1:"Build safer digital habits into everyday work.",
+    intro:"Review everyday security practices, strengthen staff awareness and plan sensible improvements to protect business accounts, information and digital workflows.",
+    overview:"Security is an ongoing business practice, not a one-time badge. We help teams understand common risks, review basic access and workflow practices, and organise practical improvements alongside qualified security specialists where deeper testing or certification is required.",
+    audience:"Small and growing organisations that want clearer security practices, better staff awareness and a more organised starting point for digital risk management.",
+    capabilities:["Security awareness and phishing education","Account access and multi-factor authentication guidance","Data handling and backup practice review","Website and workflow security checklist","Incident response contact and readiness planning","Specialist security assessment coordination"],
+    outcomes:["Clearer everyday security responsibilities","A prioritised list of practical improvements","Better awareness of common digital risks","A more organised path to specialist support"],
+    process:["Understand systems, data and current security practices.","Identify common gaps and prioritise practical actions.","Plan improvements, ownership and staff guidance.","Review progress and refer specialist testing when needed."],
+    faqs:[
+      ["Do you provide penetration testing or security certification?","This service page describes readiness guidance and practical planning. Specialist penetration testing, audits and formal certifications should be delivered by appropriately qualified providers."],
+      ["Can you help improve account security?","We can guide teams through practical access practices such as multi-factor authentication, role-based access and account recovery planning."],
+      ["Can you train employees to spot phishing?","We can help prepare awareness guidance and learning materials around common suspicious messages and safe reporting habits."],
+      ["Can you help after a security incident?","For an active incident, contact your internal IT and incident response specialists immediately. We can help plan readiness and coordinate appropriate specialist support." ]
+    ],
+    related:["technology-consulting","ai-automation","custom-saas-software"]
   }
 ];
 
@@ -563,5 +620,35 @@ export const serviceVisuals = {
       "Approval workflows",
       "Operational visibility"
     ]
+  },
+  "technology-consulting": {
+    "eyebrow": "TECHNOLOGY ROADMAP",
+    "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=82",
+    "imageAlt": "Connected digital world representing technology strategy",
+    "heading": "A clear route from business goals to technology choices",
+    "stats": [["DISCOVER", "Business needs"], ["ASSESS", "Current systems"], ["PLAN", "Next steps"]],
+    "steps": ["Understand goals", "Review systems", "Compare options", "Set roadmap"],
+    "bars": [42, 63, 76, 91],
+    "chips": ["Architecture review", "Platform fit", "Roadmap planning"]
+  },
+  "business-consulting": {
+    "eyebrow": "BUSINESS IMPROVEMENT",
+    "image": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=82",
+    "imageAlt": "Team discussing a business plan together",
+    "heading": "Make everyday operations easier to understand and improve",
+    "stats": [["MAP", "Current process"], ["FOCUS", "Priority gaps"], ["IMPROVE", "Practical plan"]],
+    "steps": ["Listen to the team", "Map the workflow", "Prioritise changes", "Track progress"],
+    "bars": [48, 61, 78, 88],
+    "chips": ["Process mapping", "Operational clarity", "Change roadmap"]
+  },
+  "cybersecurity-digital-trust": {
+    "eyebrow": "SECURITY READINESS",
+    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=82",
+    "imageAlt": "Digital security concept with a glowing network interface",
+    "heading": "Make safer digital practices part of daily work",
+    "stats": [["AWARE", "Common risks"], ["PROTECT", "Access habits"], ["PREPARE", "Clear response"]],
+    "steps": ["Review practices", "Spot common gaps", "Set improvements", "Build awareness"],
+    "bars": [38, 57, 73, 86],
+    "chips": ["Staff awareness", "Access practices", "Readiness planning"]
   }
 };
