@@ -65,6 +65,43 @@ export function PointerPaint() {
   }, []);
   return <div className="cursor-paint" ref={layer} aria-hidden="true"/>;
 }
+export function HeroGlobe() {
+  const globe = useRef(null);
+  const lastSpark = useRef(0);
+  const timers = useRef(new Set());
+  useEffect(() => () => {
+    timers.current.forEach(timer => window.clearTimeout(timer));
+  }, []);
+  function releaseStar(event) {
+    if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const now = performance.now();
+    if (now - lastSpark.current < 42 || !globe.current) return;
+    lastSpark.current = now;
+    const bounds = globe.current.getBoundingClientRect();
+    const star = document.createElement('i');
+    star.className = 'hero-spark';
+    star.setAttribute('aria-hidden', 'true');
+    star.style.left = `${event.clientX - bounds.left}px`;
+    star.style.top = `${event.clientY - bounds.top}px`;
+    star.style.setProperty('--spark-size', `${4 + Math.random() * 7}px`);
+    star.style.setProperty('--spark-color', ['#f6f8ff', '#ff83b5', '#87dfff'][Math.floor(Math.random() * 3)]);
+    star.style.setProperty('--spark-dx', `${Math.random() * 56 - 28}px`);
+    star.style.setProperty('--spark-dy', `${Math.random() * 56 - 28}px`);
+    globe.current.appendChild(star);
+    const timer = window.setTimeout(() => { star.remove(); timers.current.delete(timer); }, 1150);
+    timers.current.add(timer);
+  }
+  return <div className="art hero-globe" ref={globe} role="img" aria-label="A rotating view of Earth with two small orbiting satellites" onPointerMove={releaseStar}>
+    <div className="globe-starfield" aria-hidden="true"/>
+    <div className="earth-halo" aria-hidden="true"/>
+    <div className="earth-sphere" aria-hidden="true"><div className="earth-texture"/><div className="earth-shade"/></div>
+    <div className="earth-orbit earth-orbit-one" aria-hidden="true"><span className="earth-satellite"><i/><b/><i/></span></div>
+    <div className="earth-orbit earth-orbit-two" aria-hidden="true"><span className="earth-satellite"><i/><b/><i/></span></div>
+    <span className="earth-tag earth-tag-top">BLUE MARBLE · EARTH</span>
+    <span className="earth-tag earth-tag-side">GLOBAL NETWORK <b>01 / 02</b></span>
+    <div className="earth-readout" aria-hidden="true"><i/> ORBITAL SYSTEMS <span>ACTIVE</span></div>
+  </div>;
+}
 export function PointerWords({ children }) {
   const words = children.split(/(\s+)/);
   function move(event) {

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { servicesData, serviceLinks, serviceVisuals } from './services.js';
-import { Motion, Products, PointerWords, PointerPaint } from './Experience.jsx';
+import { Motion, Products, PointerWords, PointerPaint, HeroGlobe } from './Experience.jsx';
 import { ClientShowcase, ContactLinks, QuickContact, FooterMap } from './ClientShowcase.jsx';
 
 const services = [
@@ -112,7 +112,7 @@ function Site() {
           <div className="actions"><a className="btn primary" href="#contact">Discuss your project ↗</a><a className="btn quiet" href="/portfolio">Explore our work →</a></div>
           <div className="proofline"><span><b>01</b> Business-first thinking</span><span><b>02</b> Practical innovation</span><span><b>03</b> Built around your goals</span></div>
         </div>
-        <div className="art" aria-label="Abstract digital technology visual"><div className="gridglow"/><div className="orb"/><div className="orbit one"/><div className="orbit two"/><span className="tag t1">AI AUTOMATION</span><span className="tag t2">CONNECTED SYSTEMS</span><span className="tag t3">DIGITAL GROWTH ↗</span><div className="floating-card"><span className="pulse"/> IDEAS INTO IMPACT <b>KS</b></div></div>
+        <HeroGlobe/>
         <div className="hero-foot"><span>BASED IN INDIA · WORKING WORLDWIDE</span><span>SCROLL TO EXPLORE ↓</span></div>
       </section>
 
