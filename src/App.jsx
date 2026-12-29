@@ -237,7 +237,7 @@ function ServiceHubPage(){
     <div className="eyebrow">KOSHIVA SOLUTIONS · OUR SERVICES</div>
     <h1>Technology and business services for <em>your next stage of growth.</em></h1>
     <p className="page-lead">Explore practical services for websites, automation, software, data, security readiness and business improvement. Each engagement starts with your goals and the problem you need to solve.</p>
-    <div className="service-hub-grid">{servicesData.map((service,index)=><a className="service-hub-card" href={'/services/'+service.slug} key={service.slug}><small>{String(index+1).padStart(2,'0')} · {service.category.toUpperCase()}</small><h2>{service.title}</h2><p>{service.intro}</p><span>Explore service ↗</span></a>)}</div>
+    <div className="service-hub-grid">{servicesData.map((service,index)=>{const visual=serviceVisuals[service.slug];const image=visual.image.replace('w=1600&q=82','w=720&q=72');return <a className="service-hub-card" href={'/services/'+service.slug} key={service.slug}><div className="service-card-art"><img src={image} alt="" loading="lazy" decoding="async"/><span className="service-art-mark">{String(index+1).padStart(2,'0')}</span><i className="service-art-orbit" aria-hidden="true"/></div><small>{service.category.toUpperCase()}</small><h2>{service.title}</h2><p>{service.intro}</p><span>Explore service ↗</span></a>})}</div>
     <section className="service-cta"><div><div className="eyebrow">NOT SURE WHERE TO START?</div><h2>Let's find the right <em><PointerWords>next step.</PointerWords></em></h2><p>Tell us what you want to improve. We can help you identify a practical starting point.</p></div><a className="btn primary" href="/#contact">Discuss your project ↗</a></section>
   </main><PageFooter/></>;
 }
