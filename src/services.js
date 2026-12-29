@@ -209,25 +209,6 @@ export const servicesData = [
     related:["custom-saas-software","ai-automation","data-engineering-etl"]
   },
   {
-    slug:"business-consulting", title:"Business Consulting", category:"Business operations & transformation",
-    metaTitle:"Business Process & Digital Transformation Consulting | Koshiva Solutions",
-    metaDescription:"Clarify business processes, identify improvement opportunities and plan practical digital transformation with Koshiva Solutions.",
-    h1:"Improve the way work moves through your business.",
-    intro:"Map everyday operations, find avoidable friction and shape a practical improvement plan across people, processes and digital tools.",
-    overview:"Growth can expose process gaps: repeated work, unclear hand-offs, scattered information or inconsistent follow-up. We help make the current way of working visible, prioritise opportunities and connect business improvements to suitable digital changes.",
-    audience:"Small and growing businesses seeking better operational clarity, more consistent customer journeys or a grounded plan for digital transformation.",
-    capabilities:["Business process and customer journey mapping","Operational bottleneck and hand-off review","Digital transformation opportunity planning","Workflow and service improvement recommendations","KPI and measurement planning","Implementation roadmap and stakeholder alignment"],
-    outcomes:["A shared view of how work happens today","Improvement priorities linked to business goals","Clearer ownership and process hand-offs","A realistic roadmap for change"],
-    process:["Learn about objectives, customers and the current operation.","Map key workflows and identify friction points.","Prioritise changes by value, effort and dependencies.","Create an implementation plan with clear measures."],
-    faqs:[
-      ["Do you work with businesses that are not technology companies?","Yes. The focus is on business operations and customer needs; technology is considered when it supports a practical improvement."],
-      ["Will you recommend a specific software product?","We start with the process and requirements. If software could help, we outline the capabilities needed and discuss suitable options."],
-      ["Can you help us document our current workflows?","Yes. Process maps, roles, hand-offs and recurring pain points can be captured as part of discovery."],
-      ["Can consulting lead to implementation support?","Yes. Once priorities are agreed, related website, automation, software or analytics work can be scoped separately." ]
-    ],
-    related:["technology-consulting","ai-automation","hrms-business-systems"]
-  },
-  {
     slug:"cybersecurity-digital-trust", title:"Cybersecurity & Digital Trust", category:"Security readiness & resilience",
     metaTitle:"Cybersecurity Readiness & Digital Trust Services | Koshiva Solutions",
     metaDescription:"Improve cybersecurity awareness, access practices and digital readiness with practical guidance from Koshiva Solutions.",
@@ -630,16 +611,6 @@ export const serviceVisuals = {
     "steps": ["Understand goals", "Review systems", "Compare options", "Set roadmap"],
     "bars": [42, 63, 76, 91],
     "chips": ["Architecture review", "Platform fit", "Roadmap planning"]
-  },
-  "business-consulting": {
-    "eyebrow": "BUSINESS IMPROVEMENT",
-    "image": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=82",
-    "imageAlt": "Team discussing a business plan together",
-    "heading": "Make everyday operations easier to understand and improve",
-    "stats": [["MAP", "Current process"], ["FOCUS", "Priority gaps"], ["IMPROVE", "Practical plan"]],
-    "steps": ["Listen to the team", "Map the workflow", "Prioritise changes", "Track progress"],
-    "bars": [48, 61, 78, 88],
-    "chips": ["Process mapping", "Operational clarity", "Change roadmap"]
   },
   "cybersecurity-digital-trust": {
     "eyebrow": "SECURITY READINESS",
