@@ -38,7 +38,7 @@ jobs:
           if (after >= before) throw new Error(`WebP is not smaller (${after} vs ${before}); refusing to switch references.`);
           const experiencePath = 'src/Experience.jsx';
           let experience = readFileSync(experiencePath, 'utf8');
-          const imageRefs = experience.match(/earth-bluemarble\\.png/g) || [];
+          const imageRefs = experience.match(/earth-bluemarble\.png/g) || [];
           if (imageRefs.length !== 2) throw new Error(`Expected exactly 2 Earth image references, found ${imageRefs.length}`);
           experience = experience.replaceAll('earth-bluemarble.png', 'earth-bluemarble.webp');
           writeFileSync(experiencePath, experience);
