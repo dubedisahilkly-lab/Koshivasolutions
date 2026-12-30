@@ -1,0 +1,1 @@
+Run the one-time Earth texture WebP optimization workflow.
