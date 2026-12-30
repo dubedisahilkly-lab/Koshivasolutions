@@ -1,3 +1,0 @@
-Run the one-time Earth texture WebP optimization workflow.
-
-retry=2026-12-30T17:05Z
