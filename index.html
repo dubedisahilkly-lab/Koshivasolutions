@@ -22,10 +22,17 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-    window.fbq = window.fbq || function () {
-      (window.fbq.queue = window.fbq.queue || []).push(arguments);
-    };
-    window.fbq.queue = window.fbq.queue || [];
+    (function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = false;
+      n.version = '2.0';
+      n.queue = [];
+    })(window, document, 'script');
     window.fbq('init', '3373048572897723');
     window.fbq('track', 'PageView');
     (function () {
