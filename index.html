@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#080b16" />
   <meta name="color-scheme" content="dark" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preload" as="image" href="/images/earth-bluemarble.webp" fetchpriority="high" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Koshiva Solutions" />
@@ -18,33 +19,51 @@
     {"@context":"https://schema.org","@type":"Organization","name":"Koshiva Solutions","url":"https://koshivasolutions.com/","telephone":"+91-98756-31675","email":"koshivasolutions@gmail.com","sameAs":["https://www.facebook.com/profile.php?id=61597644053851","https://www.instagram.com/koshivasolutions/"]}
   </script>
 
-  <!-- Meta Pixel Code -->
+  <!-- Analytics are initialized after the first render to protect mobile LCP. -->
   <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '3373048572897723');
-    fbq('track', 'PageView');
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    (function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = true;
+      n.version = '2.0';
+      n.queue = [];
+    })(window, document, 'script');
+    window.fbq('init', '3373048572897723');
+    window.fbq('track', 'PageView');
+    (function () {
+      var started = false;
+      function loadAnalytics() {
+        if (started) return;
+        started = true;
+        var gtm = document.createElement('script');
+        gtm.async = true;
+        gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TDDTXCQN';
+        document.head.appendChild(gtm);
+        var pixel = document.createElement('script');
+        pixel.async = true;
+        pixel.src = 'https://connect.facebook.net/en_US/fbevents.js';
+        document.head.appendChild(pixel);
+      }
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadAnalytics, { timeout: 2500 });
+      } else {
+        window.addEventListener('load', function () { setTimeout(loadAnalytics, 1200); }, { once: true });
+      }
+    })();
   </script>
-  <!-- End Meta Pixel Code -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Google Tag Manager -->
-  <script>
-    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-TDDTXCQN');
-  </script>
-  <!-- End Google Tag Manager -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <!-- Google Tag Manager is loaded by the deferred analytics bootstrap above. -->
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->

@@ -1,0 +1,63 @@
+name: Optimize Earth texture to WebP
+
+on:
+  push:
+    branches:
+      - performance/mobile-pagespeed-optimization
+    paths:
+      - .github/trigger-earth-webp.txt
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: performance/mobile-pagespeed-optimization
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Convert Earth texture and update references
+        run: |
+          npm install --no-save --package-lock=false sharp
+          node --input-type=module <<'NODE'
+          import sharp from 'sharp';
+          import { readFileSync, writeFileSync, existsSync, statSync, unlinkSync } from 'node:fs';
+          const input = 'public/images/earth-bluemarble.png';
+          const output = 'public/images/earth-bluemarble.webp';
+          if (!existsSync(input)) throw new Error('Source Earth PNG is missing.');
+          const meta = await sharp(input).metadata();
+          if (meta.width !== 1024 || meta.height !== 512) throw new Error(`Unexpected source dimensions: ${meta.width}x${meta.height}`);
+          await sharp(input).webp({ quality: 82, effort: 6, smartSubsample: true }).toFile(output);
+          const before = statSync(input).size;
+          const after = statSync(output).size;
+          if (after >= before) throw new Error(`WebP is not smaller (${after} vs ${before}); refusing to switch references.`);
+          const experiencePath = 'src/Experience.jsx';
+          let experience = readFileSync(experiencePath, 'utf8');
+          const imageRefs = experience.match(/earth-bluemarble\.png/g) || [];
+          if (imageRefs.length !== 2) throw new Error(`Expected exactly 2 Earth image references, found ${imageRefs.length}`);
+          experience = experience.replaceAll('earth-bluemarble.png', 'earth-bluemarble.webp');
+          writeFileSync(experiencePath, experience);
+          const htmlPath = 'index.html';
+          let html = readFileSync(htmlPath, 'utf8');
+          if (!html.includes('/images/earth-bluemarble.png')) throw new Error('Expected Earth image preload was not found.');
+          html = html.replace('/images/earth-bluemarble.png', '/images/earth-bluemarble.webp');
+          writeFileSync(htmlPath, html);
+          console.log(JSON.stringify({ width: meta.width, height: meta.height, pngBytes: before, webpBytes: after, savedBytes: before-after, reductionPercent: Number(((before-after)/before*100).toFixed(1)), imageReferencesUpdated: imageRefs.length, preloadUpdated: true }, null, 2));
+          NODE
+      - name: Build site
+        run: |
+          npm ci
+          npm run build
+      - name: Commit optimized asset
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/earth-bluemarble.webp src/Experience.jsx index.html
+          git rm -f .github/trigger-earth-webp.txt || true
+          git commit -m "Optimize hero Earth texture with WebP"
+          git push origin performance/mobile-pagespeed-optimization
